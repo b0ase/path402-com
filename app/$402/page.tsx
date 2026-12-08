@@ -53,10 +53,6 @@ const useCases = [
     title: 'Service Payments',
     desc: 'Pay for x402-protected services — VPN, Storage, GPU, Compute, File Conversion — with BSV satoshis or USDC. $402 tokens record the proof.',
   },
-  {
-    title: 'Revenue Sharing',
-    desc: 'Token holders who stake $402 earn a share of facilitator fees. The more the network is used, the more revenue flows to stakers.',
-  },
 ]
 
 export default function Token402Page() {

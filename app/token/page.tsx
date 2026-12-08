@@ -150,7 +150,6 @@ export default function TokenPage() {
                     <li><strong className="text-zinc-900 dark:text-white">Standard:</strong> BSV-21 (PoW20 HTM)</li>
                     <li><strong className="text-zinc-900 dark:text-white">Supply:</strong> 21,000,000 (mirrors Bitcoin)</li>
                     <li><strong className="text-zinc-900 dark:text-white">Distribution:</strong> 100% mined, 0% pre-mine</li>
-                    <li><strong className="text-zinc-900 dark:text-white">Utility:</strong> Stake with $401 KYC to earn serving revenue</li>
                   </ul>
                 </div>
                 <div className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-zinc-950">

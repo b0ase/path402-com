@@ -258,7 +258,7 @@ function PostMintView({ identity, strands, strength }: {
   strands: IdentityStrand[];
   strength: StrengthScore | null;
 }) {
-  const [kycStatus, setKycStatus] = useState<KycStatus>({ isVerified: false, status: 'unverified' });
+  const [, setKycStatus] = useState<KycStatus>({ isVerified: false, status: 'unverified' });
   const [kycInitiating, setKycInitiating] = useState(false);
 
   // Check KYC status on mount
@@ -334,7 +334,7 @@ function PostMintView({ identity, strands, strength }: {
               {isKycVerified ? (
                 <span className="text-emerald-600 dark:text-emerald-400">✓ Verified — Sovereign Lv.4 (+10pts)</span>
               ) : (
-                <span>Complete identity verification via Veriff to unlock high-value purchases and dividend claims</span>
+                <span>Complete identity verification via Veriff to unlock high-value purchases</span>
               )}
             </p>
           </div>

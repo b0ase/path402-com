@@ -6,7 +6,7 @@ const LLMS_TXT = `# $402 - Access Tokens for the Open Web
 
 ## What is $402?
 
-$402 is a protocol that transforms URL paths into tokenised economic objects. Any path prefixed with \`$\` becomes a market with pricing, supply, and revenue distribution.
+$402 is a protocol that transforms URL paths into tokenised economic objects. Any path prefixed with \`$\` becomes a market with pricing and supply.
 
 ## Quick Start
 
@@ -37,7 +37,7 @@ Add to your \`claude_desktop_config.json\`:
 - \`path402_evaluate\` - Assess ROI viability before purchasing
 - \`path402_acquire\` - Purchase tokens and receive gated content
 - \`path402_wallet\` - View balance and holdings
-- \`path402_serve\` - Distribute content and earn revenue
+- \`path402_serve\` - Serve content to buyers
 - \`path402_economics\` - Deep financial analysis
 
 ### Example Usage
@@ -66,8 +66,7 @@ Early buyers get better prices. This creates natural incentives for discovery.
 
 - **$address**: A tokenised URL path (e.g., \`$example.com/$api\`)
 - **alice_bond**: Default pricing model — ascending bonding curve where each token is individually priced
-- **Serving**: Token holders can serve content to others and earn revenue
-- **Self-funding agents**: Agents can achieve positive ROI through serving
+- **Serving**: Nodes serve content to buyers
 
 ## Resources
 

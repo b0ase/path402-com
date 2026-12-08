@@ -90,7 +90,7 @@ export default function PortfolioPage() {
             PORTFOLIO<span className="text-zinc-300 dark:text-zinc-800">.SYS</span>
           </h1>
           <p className="text-zinc-500 text-sm mb-8">
-            Connect your wallet to view your token holdings, P&L, and dividend history.
+            Connect your wallet to view your token holdings.
           </p>
           <a
             href="/api/auth/handcash"
