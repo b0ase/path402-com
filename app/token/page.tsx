@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ResearchArchive, A } from "@/components/ResearchArchive";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -32,6 +33,8 @@ export default function TokenPage() {
               </Link>
             </motion.div>
 
+            <ResearchArchive />
+
             <motion.div
               className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-[10px] uppercase tracking-widest text-zinc-500 mb-8"
               variants={fadeIn}
@@ -51,7 +54,7 @@ export default function TokenPage() {
               variants={fadeIn}
             >
               The $402 token is now earned by running the network &mdash; not purchased.
-              Download the client, serve content, and earn tokens through Proof of Work.
+              <del>Download the client, serve content, and earn tokens through Proof of Work.</del><A n={4} />
             </motion.p>
 
             {/* What Changed */}
@@ -102,7 +105,7 @@ export default function TokenPage() {
                   <h3 className="text-sm font-bold uppercase tracking-wide mb-2">Earn $402 Tokens</h3>
                   <p className="text-zinc-500 text-sm">
                     Tokens are minted to your wallet as you contribute to the network.
-                    More work = more tokens. No middleman, no purchase required.
+                    <del>More work = more tokens. No middleman, no purchase required.</del><A n={4} />
                   </p>
                 </div>
               </div>
@@ -119,13 +122,13 @@ export default function TokenPage() {
               <div className="space-y-4 text-sm text-zinc-600 dark:text-zinc-400">
                 <p>
                   <strong className="text-zinc-900 dark:text-white">Network bootstrapping:</strong> The $402 protocol
-                  needs operators running nodes before it becomes useful. POW20 incentivizes early infrastructure
-                  by rewarding the people who actually build and maintain it.
+                  needs operators running nodes before it becomes useful. <del>POW20 incentivizes early infrastructure
+                  by rewarding the people who actually build and maintain it.</del><A n={2} />
                 </p>
                 <p>
-                  <strong className="text-zinc-900 dark:text-white">Fair distribution:</strong> Tokens go to contributors,
+                  <strong className="text-zinc-900 dark:text-white">Fair distribution:</strong> <del>Tokens go to contributors,
                   not speculators. If you run a node, index transactions, and serve content &mdash; you earn.
-                  The more infrastructure you provide, the more you receive.
+                  The more infrastructure you provide, the more you receive.</del><A n={2} />
                 </p>
                 <p>
                   <strong className="text-zinc-900 dark:text-white">Operator visibility:</strong> POW20 mining requires
@@ -148,13 +151,13 @@ export default function TokenPage() {
                   <h3 className="text-sm font-bold mb-4 uppercase tracking-wide">$402 Protocol Token</h3>
                   <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
                     <li><strong className="text-zinc-900 dark:text-white">Standard:</strong> BSV-21 (PoW20 HTM)</li>
-                    <li><strong className="text-zinc-900 dark:text-white">Supply:</strong> 21,000,000 (mirrors Bitcoin)</li>
+                    <li><strong className="text-zinc-900 dark:text-white">Supply:</strong> 21,000,000 <del>(mirrors Bitcoin)</del><A n={4} /></li>
                     <li><strong className="text-zinc-900 dark:text-white">Distribution:</strong> 100% mined, 0% pre-mine</li>
                   </ul>
                 </div>
                 <div className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-zinc-950">
-                  <h3 className="text-sm font-bold mb-4 uppercase tracking-wide">Path Tokens ($yourname)</h3>
-                  <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+                  <h3 className="text-sm font-bold mb-4 uppercase tracking-wide"><del>Path Tokens ($yourname)</del><A n={3} /></h3>
+                  <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 line-through opacity-60">
                     <li><strong className="text-zinc-900 dark:text-white">Minted by:</strong> Anyone, for any path</li>
                     <li><strong className="text-zinc-900 dark:text-white">Pricing:</strong> ascending bonding curve (default)</li>
                     <li><strong className="text-zinc-900 dark:text-white">1 Token:</strong> 1 second of access</li>
@@ -169,15 +172,12 @@ export default function TokenPage() {
               className="flex flex-wrap gap-4"
               variants={fadeIn}
             >
-              <Link
-                href="/download"
+              <a
+                href="https://github.com/b0ase/path402"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 dark:bg-white text-white dark:text-black font-bold uppercase tracking-widest text-xs hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                Download Client
-              </Link>
+                Source on GitHub
+              </a>
               <Link
                 href="/whitepaper"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-zinc-100 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400 font-bold uppercase tracking-widest text-xs border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 hover:text-zinc-900 dark:hover:text-white transition-colors"

@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Orbitron } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
-import { WalletProvider } from "@/components/WalletProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ClientNavigation } from "@/components/ClientNavigation";
-import { Sticky402Button } from "@/components/Sticky402Button";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,53 +23,36 @@ const orbitron = Orbitron({
   display: "swap",
 });
 
+const TITLE = "PATH402 — research archive";
+const DESCRIPTION = "PATH402 was a research project into tokenised URL paths and paid content serving. Retired on 8 December 2026 and kept as a research archive. Nothing here is offered or sold.";
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://path402.com'),
-  title: "$402 — Access Tokens for the Open Web",
-  description: "Mint an access token for anything addressable: your attention, your API, your content. The protocol for AI-native micropayments on BSV.",
-  keywords: ["$402", "path protocol", "BSV", "micropayments", "AI payments", "tokenization", "HTTP 402", "MCP", "AI agents", "attention economy"],
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: ["PATH402", "HTTP 402", "research archive", "BSV", "PoW20"],
   authors: [{ name: "b0ase", url: "https://x.com/b0ase" }],
   creator: "b0ase",
   openGraph: {
-    title: "$402 — Access Tokens for the Open Web",
-    description: "Mint an access token for anything addressable: your attention, your API, your content.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://path402.com",
-    siteName: "$402 Protocol",
+    siteName: "PATH402",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "https://path402.com/402-OG.png",
-        width: 741,
-        height: 412,
-        alt: "$402 — Access Tokens for the Open Web",
-      },
-    ],
-    videos: [
-      {
-        url: "https://path402.com/402-BLUE-1.mp4",
-        width: 752,
-        height: 416,
-        type: "video/mp4",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "$402 — Access Tokens for the Open Web",
-    description: "Mint an access token for anything addressable.",
+    title: TITLE,
+    description: DESCRIPTION,
     creator: "@b0ase",
     site: "@b0ase",
-    images: ["https://path402.com/402-OG.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
   other: {
-    "ai-content-declaration": "This website provides tokenised content services for AI agents via MCP",
-    "ai-integration": "MCP server available via npm: path402",
-    "ai-plugin": "https://path402.com/.well-known/ai-plugin.json",
     "llms-txt": "https://path402.com/llms.txt",
   },
 };
@@ -84,42 +65,37 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="ai-plugin" href="https://path402.com/.well-known/ai-plugin.json" />
         <link rel="alternate" type="text/plain" href="https://path402.com/llms.txt" title="LLMs.txt" />
       </head>
       <body className={`${inter.variable} ${mono.variable} ${orbitron.variable} font-mono antialiased`}>
         <ThemeProvider>
-          <WalletProvider>
             <ClientNavigation />
             {children}
-            <Sticky402Button />
 
             {/* Footer */}
             <footer className="border-t border-zinc-200 dark:border-zinc-800 py-16 mt-20 bg-white dark:bg-black">
               <div className="max-w-7xl mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                   <div>
-                    <h3 className="font-bold mb-4 text-zinc-900 dark:text-white text-sm uppercase tracking-widest">$402</h3>
+                    <h3 className="font-bold mb-4 text-zinc-900 dark:text-white text-sm uppercase tracking-widest">PATH402</h3>
                     <p className="text-zinc-500 text-sm">
-                      Access tokens for anything addressable. Run a node, earn $402 through Proof of Work.
+                      PATH402 was a research project, retired on 8 December 2026. Nothing here is offered or sold.
                     </p>
                   </div>
                   <div>
                     <h4 className="text-[10px] font-bold text-zinc-400 dark:text-zinc-600 mb-4 uppercase tracking-widest">Resources</h4>
                     <ul className="space-y-2 text-sm">
                       <li><Link href="/docs" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">Documentation</Link></li>
-                      <li><Link href="/402" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">Whitepaper</Link></li>
+                      <li><Link href="/whitepaper" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">Whitepaper</Link></li>
                       <li><a href="https://github.com/b0ase/path402" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">GitHub</a></li>
-                      <li><a href="https://www.npmjs.com/package/path402" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">npm Package</a></li>
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-[10px] font-bold text-zinc-400 dark:text-zinc-600 mb-4 uppercase tracking-widest">Ecosystem</h4>
+                    <h4 className="text-[10px] font-bold text-zinc-400 dark:text-zinc-600 mb-4 uppercase tracking-widest">Archive</h4>
                     <ul className="space-y-2 text-sm">
-                      <li><Link href="/download" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">Download Client</Link></li>
-                      <li><Link href="/token" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">POW20 Token</Link></li>
-                      <li><Link href="/protocol" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">Protocol Economics</Link></li>
-                      <li><a href="https://fnews.online" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">F.NEWS</a></li>
+                      <li><Link href="/token" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">$402 (PoW20)</Link></li>
+                      <li><Link href="/protocol" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">Protocol notes</Link></li>
+                      <li><Link href="/site-index" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">Site index</Link></li>
                     </ul>
                   </div>
                   <div>
@@ -135,7 +111,6 @@ export default function RootLayout({
                 </div>
               </div>
             </footer>
-          </WalletProvider>
         </ThemeProvider>
       </body>
     </html>

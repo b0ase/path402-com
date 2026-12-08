@@ -1,86 +1,34 @@
 import { NextResponse } from 'next/server'
 
-const LLMS_TXT = `# $402 - Access Tokens for the Open Web
+const LLMS_TXT = `# PATH402 (research archive)
 
-> Mint an access token for anything addressable: your attention, your API, your content. The protocol for AI-native micropayments on BSV.
+> PATH402 was a research project into tokenised URL paths and paid content serving. It was retired on 8 December 2026 and is kept as a research archive. Nothing on this site is offered or sold.
 
-## What is $402?
+## Status
 
-$402 is a protocol that transforms URL paths into tokenised economic objects. Any path prefixed with \`$\` becomes a market with pricing and supply.
+- Retired: 8 December 2026.
+- Path tokens and domain tokens: retired.
+- Staking, dividends, revenue sharing and serving rewards: retired. No shares, equity, ownership, returns or investment of any kind are offered.
 
-## Quick Start
+## $402
 
-\`\`\`bash
-npm install -g path402
-\`\`\`
+$402 is a mined PoW20 BSV-21 token with a supply of 21,000,000. It carries no rights.
+We don't sell it, price it, run a market for it or recommend it.
+The mining software stays open source: https://github.com/b0ase/path402
 
-## For AI Agents
+## Archived research
 
-### MCP Server Integration
-
-Add to your \`claude_desktop_config.json\`:
-
-\`\`\`json
-{
-  "mcpServers": {
-    "path402": {
-      "command": "npx",
-      "args": ["path402"]
-    }
-  }
-}
-\`\`\`
-
-### Available MCP Tools
-
-- \`path402_discover\` - Probe a $address for pricing, supply, and nested paths
-- \`path402_evaluate\` - Assess ROI viability before purchasing
-- \`path402_acquire\` - Purchase tokens and receive gated content
-- \`path402_wallet\` - View balance and holdings
-- \`path402_serve\` - Serve content to buyers
-- \`path402_economics\` - Deep financial analysis
-
-### Example Usage
-
-\`\`\`
-Agent: "Discover what's available at $example.com"
-→ Uses path402_discover to probe the $address
-→ Returns pricing, supply, nested paths
-
-Agent: "Acquire 10 tokens"
-→ Uses path402_acquire
-→ Returns tokens and gated content
-\`\`\`
-
-## Pricing Model
-
-$402 uses ascending bonding curve pricing:
-
-\`\`\`
-price = base_price / sqrt(supply + 1)
-\`\`\`
-
-Early buyers get better prices. This creates natural incentives for discovery.
-
-## Key Concepts
-
-- **$address**: A tokenised URL path (e.g., \`$example.com/$api\`)
-- **alice_bond**: Default pricing model — ascending bonding curve where each token is individually priced
-- **Serving**: Nodes serve content to buyers
-
-## Resources
-
-- Website: https://path402.com
 - Whitepaper: https://path402.com/whitepaper
+- Academic paper: https://path402.com/whitepaper/academic
+- Protocol notes: https://path402.com/protocol
 - Documentation: https://path402.com/docs
-- GitHub: https://github.com/b0ase/path402
-- npm: https://www.npmjs.com/package/path402
+- Specification: https://path402.com/docs/spec
+
+Archived pages carry numbered, dated amendments. Lines that described retired features are struck through, not deleted.
 
 ## Contact
 
 - Email: hello@b0ase.com
-- Telegram: https://t.me/b0ase_com
-- Twitter: @b0ase
 `
 
 export async function GET() {

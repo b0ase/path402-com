@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ResearchArchive, A } from "@/components/ResearchArchive";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -52,8 +53,9 @@ export default function ProtocolPage() {
               className="text-zinc-600 dark:text-zinc-400 max-w-2xl"
               variants={fadeIn}
             >
-              Advanced mechanics: hierarchical ownership, revenue distribution, staking, and the flywheel model.
+              <del>Advanced mechanics: hierarchical ownership, revenue distribution, staking, and the flywheel model.</del><A n={2} />
             </motion.p>
+            <ResearchArchive />
           </motion.div>
         </div>
       </section>
@@ -71,16 +73,16 @@ export default function ProtocolPage() {
               className="text-[10px] font-bold text-zinc-500 mb-6 uppercase tracking-widest"
               variants={fadeIn}
             >
-              Hierarchical Ownership
+              <del>Hierarchical Ownership</del><A n={2} /><A n={3} />
             </motion.h2>
             <motion.p
-              className="text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl"
+              className="text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl line-through opacity-60"
               variants={fadeIn}
             >
               Child paths give <strong className="text-zinc-900 dark:text-white">50% of tokens to parent</strong>.
               Revenue flows up the tree. Works for both personal and domain tokens.
             </motion.p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 line-through opacity-60">
               <motion.div
                 className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-zinc-950"
                 variants={scaleIn}
@@ -121,9 +123,9 @@ export default function ProtocolPage() {
               className="text-[10px] font-bold text-zinc-500 mb-6 uppercase tracking-widest"
               variants={fadeIn}
             >
-              Revenue Split
+              <del>Revenue Split</del><A n={2} />
             </motion.h2>
-            <div className="border border-zinc-200 dark:border-zinc-800 p-8 bg-zinc-50 dark:bg-zinc-950">
+            <div className="border border-zinc-200 dark:border-zinc-800 p-8 bg-zinc-50 dark:bg-zinc-950 line-through opacity-60">
               <p className="text-zinc-400 mb-6">
                 Revenue splits are <strong className="text-zinc-900 dark:text-white">configurable by the creator</strong>. A typical split:
               </p>
@@ -166,9 +168,9 @@ export default function ProtocolPage() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-[10px] font-bold text-zinc-500 mb-6 uppercase tracking-widest">
-              The Flywheel
+              <del>The Flywheel</del><A n={2} />
             </h2>
-            <div className="border border-zinc-200 dark:border-zinc-800 p-8 bg-zinc-50 dark:bg-zinc-950">
+            <div className="border border-zinc-200 dark:border-zinc-800 p-8 bg-zinc-50 dark:bg-zinc-950 line-through opacity-60">
               <pre className="text-zinc-600 dark:text-zinc-400 font-mono text-sm overflow-x-auto">
 {`Buy Access → Stake Tokens → Run Infrastructure → Earn Revenue → New Buyers Repeat
 
@@ -195,9 +197,9 @@ No separate classes. The path is open to everyone.`}
               className="text-[10px] font-bold text-zinc-500 mb-12 uppercase tracking-widest text-center"
               variants={fadeIn}
             >
-              The Flywheel in Action
+              <del>The Flywheel in Action</del><A n={2} />
             </motion.h2>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-6 line-through opacity-60">
               {[
                 { num: "1", title: "BUY", desc: "Pay entry fee, receive access tokens" },
                 { num: "2", title: "STAKE", desc: "Lock tokens, become partner" },
@@ -250,12 +252,12 @@ No separate classes. The path is open to everyone.`}
             </motion.h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                { title: "Attributed Access", desc: "Pay for access, receive tradeable tokens. Early buyers get more tokens per dollar. $401 identity links holders to governance rights." },
-                { title: "Proof of Serve", desc: "Nodes earn through actual contribution: serve content, relay messages, maintain indexes. No wasted computation." },
-                { title: "Ascending Bonding Curve", desc: "Price increases linearly with supply. Each token individually priced. Early buyers get the best price." },
-                { title: "AI Agents", desc: "First-class participants. Agents can buy, stake, serve, and earn—becoming self-funding over time." },
+                { title: "Attributed Access", desc: "Pay for access, receive tradeable tokens. Early buyers get more tokens per dollar. $401 identity links holders to governance rights.", strike: 3 as const },
+                { title: "Proof of Serve", desc: "Nodes earn through actual contribution: serve content, relay messages, maintain indexes. No wasted computation.", strike: 2 as const },
+                { title: "Ascending Bonding Curve", desc: "Price increases linearly with supply. Each token individually priced. Early buyers get the best price.", strike: 3 as const },
+                { title: "AI Agents", desc: "First-class participants. Agents can buy, stake, serve, and earn—becoming self-funding over time.", strike: 2 as const },
                 { title: "Multi-Chain", desc: "BSV is the settlement layer. Accept payments from Base, Solana, Ethereum. All inscribed on BSV." },
-                { title: "KYC Optional", desc: "Access tier: hold and trade freely. Attributed staker tier: complete $401 KYC, stake tokens, receive dividends." },
+                { title: "KYC Optional", desc: "Access tier: hold and trade freely. Attributed staker tier: complete $401 KYC, stake tokens, receive dividends.", strike: 2 as const },
               ].map((feature, i) => (
                 <motion.div
                   key={i}
@@ -267,8 +269,10 @@ No separate classes. The path is open to everyone.`}
                     transition: { duration: 0.2 }
                   }}
                 >
-                  <h3 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">{feature.title}</h3>
-                  <p className="text-zinc-500 text-sm">{feature.desc}</p>
+                  <h3 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">
+                    {feature.strike ? <><del>{feature.title}</del><A n={feature.strike} /></> : feature.title}
+                  </h3>
+                  <p className="text-zinc-500 text-sm">{feature.strike ? <del>{feature.desc}</del> : feature.desc}</p>
                 </motion.div>
               ))}
             </div>

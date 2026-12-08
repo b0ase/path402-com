@@ -12,16 +12,13 @@ import { retired } from '@/lib/retired';
  * Extracted domain: npgx.website
  */
 
-// RETIRED 18 Nov 2026 (security): every /api route answers 410 except these read-only public GETs the pages call.
-// (/api/token/cap-table is NOT on the list: it published stakers' KYC names with their handles.)
-// Routes here trusted asserted handles, unsigned cookies, or secret checks that pass when the env var is unset, and
-// several spent from the treasury key. Exact paths, GET only; anything else (other methods, encodings, trailing
-// slashes, new routes) is refused. The per-route 410s stay as a second layer.
+// RETIRED 18 Nov 2026 (security), narrowed 8 Dec 2026 (PATH402 retired as a research project): every /api route
+// answers 410 except the read-only public GETs below. Exact paths, GET only; anything else (other methods, encodings,
+// trailing slashes, new routes) is refused. Deleted routes are refused here too.
+// /api/token/onchain: read-only chain state for the mined PoW20 token; 402-network-explorer reads it. No price.
+// (8 Dec 2026: /api/token/stats, /api/price/bsv and /api/tokens were closed: they priced $402 or listed path tokens.)
 const OPEN_API_GETS = new Set([
-  '/api/token/stats',
   '/api/token/onchain',
-  '/api/price/bsv',
-  '/api/tokens',
 ]);
 
 function isRetiredApiRequest(request: NextRequest): boolean {
