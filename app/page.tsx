@@ -113,12 +113,12 @@ function BootSequenceHero() {
       // Phase 1: type boot lines
       let i = 0;
       interval = setInterval(() => {
-        if (cancelled) { interval && clearInterval(interval); return; }
+        if (cancelled) { if (interval) clearInterval(interval); return; }
         if (i < BOOT_MESSAGES.length) {
           setBootLines(prev => [...prev, BOOT_MESSAGES[i]]);
           i++;
         } else {
-          interval && clearInterval(interval);
+          if (interval) clearInterval(interval);
           // Phase 1 → 2: title reveal
           timers.push(setTimeout(() => {
             if (cancelled) return;

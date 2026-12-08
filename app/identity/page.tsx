@@ -258,7 +258,7 @@ function PostMintView({ identity, strands, strength }: {
   strands: IdentityStrand[];
   strength: StrengthScore | null;
 }) {
-  const [kycStatus, setKycStatus] = useState<KycStatus>({ isVerified: false, status: 'unverified' });
+  const [, setKycStatus] = useState<KycStatus>({ isVerified: false, status: 'unverified' });
   const [kycInitiating, setKycInitiating] = useState(false);
 
   // Check KYC status on mount

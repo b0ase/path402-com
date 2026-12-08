@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { FaBook, FaCoins, FaUser, FaSearch, FaRobot, FaArrowRight, FaExchangeAlt, FaFileAlt, FaCode } from 'react-icons/fa';
+import { FaBook, FaCoins, FaUser, FaSearch, FaRobot, FaArrowRight, FaCode } from 'react-icons/fa';
 
 interface PageLink {
   path: string;
