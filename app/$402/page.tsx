@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { ResearchArchive, A } from '@/components/ResearchArchive'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -44,6 +45,7 @@ const useCases = [
   {
     title: 'Facilitator Fees',
     desc: 'Every x402 payment verification and on-chain inscription requires $402 tokens. Facilitators earn tokens by processing transactions.',
+    strike: 4 as const,
   },
   {
     title: 'Proof of Indexing',
@@ -58,6 +60,10 @@ const useCases = [
 export default function Token402Page() {
   return (
     <main className="min-h-screen bg-black text-white overflow-hidden">
+      <div className="max-w-4xl mx-auto px-6 pt-6 relative z-20">
+        <ResearchArchive />
+      </div>
+
       {/* ── HERO ── */}
       <section className="relative min-h-[80vh] flex flex-col justify-center items-center overflow-hidden">
         <video
@@ -123,9 +129,9 @@ export default function Token402Page() {
             custom={0.7}
             className="mt-8 text-zinc-400 max-w-2xl mx-auto text-base leading-relaxed"
           >
-            The native utility token of the PATH402 protocol. 21 million tokens.
-            Zero pre-mine. 100% earned through Proof of Indexing.
-            Every x402 payment leaves a permanent on-chain receipt — and $402 is the fuel.
+            <del>The native utility token of the PATH402 protocol.</del><A n={4} /> 21 million tokens.
+            <del>Zero pre-mine. 100% earned through Proof of Indexing.</del><A n={4} />
+            <del>Every x402 payment leaves a permanent on-chain receipt — and $402 is the fuel.</del><A n={4} />
           </motion.p>
 
           <motion.div
@@ -135,12 +141,6 @@ export default function Token402Page() {
             custom={0.9}
             className="flex gap-4 justify-center mt-10"
           >
-            <Link
-              href="/402"
-              className="px-8 py-4 bg-white text-black font-bold uppercase tracking-widest text-xs hover:opacity-80 transition-all"
-            >
-              Buy $402
-            </Link>
             <a
               href="https://x402.path402.com"
               className="px-8 py-4 border border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white uppercase tracking-widest text-xs transition-all"
@@ -187,14 +187,14 @@ export default function Token402Page() {
             <p>
               <strong className="text-white">$402</strong> is a BSV-21 token minted using the{' '}
               <strong className="text-blue-400">PoW20</strong> (Proof of Work 20) standard on Bitcoin SV.
-              It powers the PATH402 micropayment protocol — the infrastructure layer that turns any URL
-              into a pay-per-use endpoint via HTTP 402.
+              <del>It powers the PATH402 micropayment protocol — the infrastructure layer that turns any URL
+              into a pay-per-use endpoint via HTTP 402.</del><A n={4} />
             </p>
             <p>
-              Unlike most tokens, <strong className="text-white">$402 has zero pre-mine</strong>. Every single token in
+              <del>Unlike most tokens, <strong className="text-white">$402 has zero pre-mine</strong>. Every single token in
               circulation was earned through <strong className="text-blue-400">Proof of Indexing</strong> — running a
               path402d daemon node that indexes BSV-21 tokens on the Bitcoin SV blockchain. No ICO, no VC allocation,
-              no team tokens. Pure utility, pure work.
+              no team tokens. Pure utility, pure work.</del><A n={4} />
             </p>
             <p>
               The protocol uses HTTP status code <code className="text-blue-400 font-mono">402 Payment Required</code> — a
@@ -266,12 +266,15 @@ export default function Token402Page() {
             custom={0.4}
             className="mt-12 text-center"
           >
-            <div className="text-6xl font-bold text-blue-400 mb-2 font-display">
-              21M
+            <div className="line-through opacity-60">
+              <div className="text-6xl font-bold text-blue-400 mb-2 font-display">
+                21M
+              </div>
+              <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-zinc-500">
+                Maximum Supply — Mirrors Bitcoin
+              </div>
             </div>
-            <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-zinc-500">
-              Maximum Supply — Mirrors Bitcoin
-            </div>
+            <A n={4} />
           </motion.div>
         </div>
       </section>
@@ -399,7 +402,9 @@ export default function Token402Page() {
                 <div className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-blue-500/20" />
 
                 <h3 className="text-lg font-bold mb-3 font-display">{uc.title}</h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">{uc.desc}</p>
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  {uc.strike ? <><del>{uc.desc}</del><A n={uc.strike} /></> : uc.desc}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -435,7 +440,7 @@ export default function Token402Page() {
             {[
               { code: '401', name: '$401', purpose: 'Identity', desc: 'On-chain passport. KYC via OAuth strands.', color: 'violet', url: '/401' },
               { code: '402', name: '$402', purpose: 'Payment', desc: 'Micropayments. Pay-per-use. The vending machine.', color: 'blue', url: '/402', active: true },
-              { code: '403', name: '$403', purpose: 'Securities', desc: 'Access-controlled tokens. Requires $401 KYC.', color: 'amber', url: '/403' },
+              { code: '403', name: '$403', purpose: 'Securities', desc: 'Access-controlled tokens. Requires $401 KYC.', color: 'amber', url: '/403', strike: 2 as const },
             ].map((p, i) => (
               <motion.div
                 key={p.code}
@@ -458,7 +463,9 @@ export default function Token402Page() {
                 <div>
                   <div className="flex items-center gap-3 mb-1">
                     <span className="font-bold font-display">{p.name}</span>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">{p.purpose}</span>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                      {p.strike ? <><del>{p.purpose}</del><A n={p.strike} /></> : p.purpose}
+                    </span>
                     {p.active && (
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
@@ -466,7 +473,7 @@ export default function Token402Page() {
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-zinc-500">{p.desc}</p>
+                  <p className="text-sm text-zinc-500">{p.strike ? <del>{p.desc}</del> : p.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -482,12 +489,6 @@ export default function Token402Page() {
             21M supply. 0% pre-mine. 100% mined via Proof of Indexing. BSV-21 PoW20.
           </p>
           <div className="flex gap-4 justify-center">
-            <Link
-              href="/402"
-              className="px-8 py-4 bg-white text-black font-bold uppercase tracking-widest text-xs hover:opacity-80 transition-all"
-            >
-              Buy $402
-            </Link>
             <a
               href="https://x402.path402.com"
               className="px-8 py-4 border border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white uppercase tracking-widest text-xs transition-all"

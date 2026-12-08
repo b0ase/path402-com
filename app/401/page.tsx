@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { ResearchArchive, A } from '@/components/ResearchArchive';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -40,6 +41,10 @@ const slideRight = {
 export default function Page401() {
   return (
     <div className="min-h-screen bg-white dark:bg-black text-zinc-900 dark:text-white">
+
+      <div className="max-w-4xl mx-auto px-6 pt-6">
+        <ResearchArchive />
+      </div>
 
       {/* ═══ HERO ═══ */}
       <section className="relative min-h-[80vh] flex flex-col justify-center overflow-hidden bg-black">
@@ -171,13 +176,6 @@ export default function Page401() {
             transition={{ duration: 0.6, delay: 0.9 }}
             className="flex flex-wrap gap-4"
           >
-            <Link
-              href="/identity"
-              className="group relative inline-flex items-center gap-3 px-8 py-4 bg-red-600 text-white font-bold uppercase tracking-widest text-xs hover:bg-red-700 transition-all overflow-hidden"
-            >
-              Mint Your Identity
-              <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </Link>
             <a
               href="https://bit-sign.online"
               target="_blank"
@@ -266,7 +264,7 @@ export default function Page401() {
               {
                 step: '04',
                 title: 'Pair with $402',
-                desc: 'Your $401 unlocks the full protocol. Earn dividends, operate nodes, write legally binding documents, commit code with attribution.',
+                desc: <>Your $401 unlocks the full protocol. <del>Earn dividends,</del><A n={2} /> operate nodes, write legally binding documents, commit code with attribution.</>,
                 accent: true,
               },
             ].map((item, i) => (
@@ -320,11 +318,11 @@ export default function Page401() {
                   ['Purpose', 'Prove who you are, cryptographically'],
                   ['Root', 'Encrypted passport inscription on-chain'],
                   ['Symbol', 'Your name — $BOASE, $ALICE, $YOU'],
-                  ['Unlocks', 'Dividends, node ops, legal docs, code attribution'],
-                ].map(([label, desc]) => (
+                  ['Unlocks', 'Dividends, node ops, legal docs, code attribution', 2],
+                ].map(([label, desc, n]) => (
                   <div key={label} className="flex gap-4">
                     <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-zinc-500 w-24 shrink-0 pt-0.5">{label}</span>
-                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{desc}</span>
+                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{n ? <><del>{desc}</del><A n={n as 2} /></> : desc}</span>
                   </div>
                 ))}
               </div>
@@ -335,21 +333,21 @@ export default function Page401() {
               </h3>
               <div className="space-y-4">
                 {[
-                  ['Purpose', 'Pay for content, earn from serving'],
+                  ['Purpose', 'Pay for content, earn from serving', 2],
                   ['Standard', 'BSV-21 via POW20 mining'],
-                  ['Utility', 'Content access, staking, protocol fees'],
-                  ['Unlocks', 'Browsing, speculation, content distribution'],
-                ].map(([label, desc]) => (
+                  ['Utility', 'Content access, staking, protocol fees', 2],
+                  ['Unlocks', 'Browsing, speculation, content distribution', 4],
+                ].map(([label, desc, n]) => (
                   <div key={label} className="flex gap-4">
                     <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-zinc-500 w-24 shrink-0 pt-0.5">{label}</span>
-                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{desc}</span>
+                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{n ? <><del>{desc}</del><A n={n as 2 | 4} /></> : desc}</span>
                   </div>
                 ))}
               </div>
             </motion.div>
           </div>
           <motion.p custom={0.3} variants={fadeIn} className="text-zinc-500 text-xs mt-4 font-mono">
-            Anonymous by default. Identity when you choose it. The $401 is never required for basic browsing &mdash; only for building, earning, and owning.
+            Anonymous by default. Identity when you choose it. The $401 is never required for basic browsing &mdash; <del>only for building, earning, and owning.</del><A n={2} />
           </motion.p>
         </div>
       </motion.section>
@@ -382,7 +380,7 @@ export default function Page401() {
               {
                 icon: '\u26A1',
                 title: 'Node Operations',
-                desc: 'Run a path402d node with a verified identity. Other nodes trust you. The network rewards you. Indexing becomes income.',
+                desc: <>Run a path402d node with a verified identity. Other nodes trust you. <del>The network rewards you. Indexing becomes income.</del><A n={2} /></>,
                 tag: 'path402d',
               },
               {
@@ -390,6 +388,7 @@ export default function Page401() {
                 title: 'Dividends & Staking',
                 desc: 'Stake $402 tokens and receive dividends. KYC is required for financial returns — your $401 satisfies it automatically.',
                 tag: 'economics',
+                strike: 2 as const,
               },
               {
                 icon: '\uD83C\uDFAD',
@@ -413,9 +412,11 @@ export default function Page401() {
                 } ${i < 3 ? 'border-b border-zinc-200 dark:border-zinc-800' : ''}`}
               >
                 <div className="text-2xl mb-3 opacity-60">{item.icon}</div>
-                <h3 className="text-sm font-black uppercase tracking-wider mb-2">{item.title}</h3>
-                <p className="text-zinc-500 text-sm mb-3">{item.desc}</p>
-                <span className="text-[8px] font-mono text-red-500 uppercase tracking-widest">{item.tag}</span>
+                <h3 className="text-sm font-black uppercase tracking-wider mb-2">
+                  {item.strike ? <><del>{item.title}</del><A n={item.strike} /></> : item.title}
+                </h3>
+                <p className="text-zinc-500 text-sm mb-3">{item.strike ? <del>{item.desc}</del> : item.desc}</p>
+                <span className="text-[8px] font-mono text-red-500 uppercase tracking-widest">{item.strike ? <del>{item.tag}</del> : item.tag}</span>
               </motion.div>
             ))}
           </div>
@@ -445,20 +446,20 @@ export default function Page401() {
               <tbody>
                 {[
                   ['Browse paywalled content', '\u2013', '\u2713'],
-                  ['Speculate on content tokens', '\u2013', '\u2713'],
-                  ['Sell tokens to peers', '\u2013', '\u2713'],
-                  ['Earn serving rewards', 'Optional', '\u2713'],
-                  ['Stake for dividends', '\u2713', '\u2713'],
+                  ['Speculate on content tokens', '\u2013', '\u2713', 3],
+                  ['Sell tokens to peers', '\u2013', '\u2713', 3],
+                  ['Earn serving rewards', 'Optional', '\u2713', 2],
+                  ['Stake for dividends', '\u2713', '\u2713', 2],
                   ['Write to chain (Bitcoin Writer)', '\u2713', '\u2713'],
                   ['Commit code (Bitcoin Code)', '\u2713', '\u2713'],
-                  ['Mint new content tokens', '\u2713', '\u2713'],
+                  ['Mint new content tokens', '\u2713', '\u2713', 3],
                   ['Operate a path402d node', '\u2713', '\u2713'],
-                ].map(([activity, needs401, needs402], i) => (
+                ].map(([activity, needs401, needs402, n], i) => (
                   <tr
                     key={activity}
                     className={`${i < 8 ? 'border-b border-zinc-200 dark:border-zinc-800' : ''} hover:bg-zinc-50 dark:hover:bg-zinc-900/20 transition-colors`}
                   >
-                    <td className="p-4 text-sm">{activity}</td>
+                    <td className="p-4 text-sm">{n ? <><del>{activity}</del><A n={n as 2 | 3} /></> : activity}</td>
                     <td className={`p-4 text-center text-sm ${needs401 === '\u2713' ? 'text-red-500 font-bold' : needs401 === 'Optional' ? 'text-amber-500' : 'text-zinc-400'}`}>
                       {needs401}
                     </td>
@@ -471,7 +472,7 @@ export default function Page401() {
             </table>
           </div>
           <motion.p custom={0.3} variants={fadeIn} className="text-zinc-500 text-xs mt-4 font-mono">
-            Anonymous by default. The protocol doesn&apos;t require identity until you want to build, earn, or own.
+            Anonymous by default. <del>The protocol doesn&apos;t require identity until you want to build, earn, or own.</del><A n={2} />
           </motion.p>
         </div>
       </motion.section>
@@ -500,12 +501,6 @@ export default function Page401() {
             Mint your identity. Own your name. Build on the protocol.
           </motion.p>
           <motion.div custom={0.3} variants={fadeUp} className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/identity"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-red-600 text-white font-bold uppercase tracking-widest text-xs hover:bg-red-700 transition-colors"
-            >
-              Mint $401 Identity
-            </Link>
             <Link
               href="/"
               className="inline-flex items-center gap-2 px-10 py-5 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-bold uppercase tracking-widest text-xs hover:border-zinc-400 dark:hover:border-zinc-600 hover:text-zinc-900 dark:hover:text-white transition-colors"

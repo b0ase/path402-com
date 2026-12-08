@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ResearchArchive, A } from "@/components/ResearchArchive";
 
 const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -43,12 +44,13 @@ export default function ProtocolSpecPage() {
                     </motion.h1>
                     <motion.div variants={fadeIn} className="flex gap-4 text-sm text-zinc-500 font-mono">
                         <span>Version: 3.0.0</span>
-                        <span>Status: Living Document</span>
+                        <span>Status: <del>Living Document</del><A n={1} /> Research archive</span>
                     </motion.div>
+                    <ResearchArchive />
                 </motion.div>
 
                 {/* Overview */}
-                <Section title="Overview">
+                <Section title="Overview" strike={[2, 3]}>
                     <p className="text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed">
                         $402 is a protocol for tokenized attention markets. Every participant mints their own token, creating a market for their time and content. The protocol harnesses viral memecoin dynamics to bootstrap the creator economy—every domain becomes a shareholder company, every path becomes a tradable asset.
                     </p>
@@ -62,7 +64,7 @@ export default function ProtocolSpecPage() {
                 </Section>
 
                 {/* Core Principles */}
-                <Section title="Core Principles">
+                <Section title="Core Principles" strike={[2, 3]}>
                     <ul className="grid gap-4 md:grid-cols-2">
                         {[
                             "Everyone has a token - Your token is your attention market",
@@ -80,7 +82,7 @@ export default function ProtocolSpecPage() {
                 </Section>
 
                 {/* Token Economics */}
-                <Section title="Token Economics">
+                <Section title="Token Economics" strike={[3]}>
                     <div className="grid md:grid-cols-2 gap-8 mb-8">
                         <div>
                             <h3 className="text-sm font-bold uppercase tracking-widest mb-4 text-zinc-500">Supply Model</h3>
@@ -153,7 +155,7 @@ Multicast: Same rate, split`}
                 </Section>
 
                 {/* Social Scaling */}
-                <Section title="Social Scaling">
+                <Section title="Social Scaling" strike={[2, 3]}>
                     <div className="grid md:grid-cols-2 gap-8 items-center">
                         <div className="font-mono text-sm bg-zinc-50 dark:bg-zinc-900 p-6 border border-zinc-200 dark:border-zinc-800">
                             <div className="space-y-4 text-center">
@@ -188,7 +190,7 @@ Multicast: Same rate, split`}
                 </Section>
 
                 {/* Legal Compliance */}
-                <Section title="Legal Compliance & Liability">
+                <Section title="Legal Compliance & Liability" strike={[2]}>
                     <div className="bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-500 p-6">
                         <h3 className="text-amber-800 dark:text-amber-500 font-bold uppercase tracking-widest text-xs mb-3">Corporate Register vs Token Ownership</h3>
                         <p className="text-amber-900/80 dark:text-amber-100/80 mb-4 leading-relaxed">
@@ -239,8 +241,8 @@ Multicast: Same rate, split`}
                                 <ul className="list-disc list-inside text-sm text-zinc-600 dark:text-zinc-400 space-y-1">
                                     <li>Token genesis (1bn supply)</li>
                                     <li>Large transfers</li>
-                                    <li>Staking/unstaking</li>
-                                    <li>Dividend distributions</li>
+                                    <li><del>Staking/unstaking</del><A n={2} /></li>
+                                    <li><del>Dividend distributions</del><A n={2} /></li>
                                     <li>KYC attestations</li>
                                 </ul>
                             </div>
@@ -333,7 +335,9 @@ Multicast: Same rate, split`}
     );
 }
 
-function Section({ title, children }: { title: string, children: React.ReactNode }) {
+// strike: amendment numbers for a section whose whole body is a retired claim (8 Dec 2026). The title is struck and
+// marked, and the body is shown struck through, so the correction is visible rather than the text being deleted.
+function Section({ title, children, strike }: { title: string, children: React.ReactNode, strike?: Array<2 | 3 | 4> }) {
     return (
         <motion.section
             initial="hidden"
@@ -343,9 +347,9 @@ function Section({ title, children }: { title: string, children: React.ReactNode
             className="mb-20"
         >
             <h2 className="text-2xl font-bold mb-8 pb-4 border-b border-zinc-100 dark:border-zinc-900 text-zinc-900 dark:text-white">
-                {title}
+                {strike ? <><del>{title}</del>{strike.map((n) => <A key={n} n={n} />)}</> : title}
             </h2>
-            {children}
+            {strike ? <div className="line-through opacity-60">{children}</div> : children}
         </motion.section>
     );
 }

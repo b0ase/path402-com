@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ResearchArchive, A } from "@/components/ResearchArchive";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -23,14 +23,6 @@ const scaleIn = {
 };
 
 export default function DocsPage() {
-  const [domainInput, setDomainInput] = useState('');
-  const [handleInput, setHandleInput] = useState('');
-  const [issuerAddressInput, setIssuerAddressInput] = useState('');
-  const [templateResult, setTemplateResult] = useState<string | null>(null);
-  const [verifyResult, setVerifyResult] = useState<string | null>(null);
-  const [issuerError, setIssuerError] = useState<string | null>(null);
-  const [issuerLoading, setIssuerLoading] = useState(false);
-
   const tocItems = [
     { id: "what-is-path402", label: "What is $402?" },
     { id: "addresses", label: "$addresses" },
@@ -49,22 +41,20 @@ export default function DocsPage() {
   ];
 
   const tools = [
-    { name: "path402_discover", desc: "Probe a $address — get pricing, supply, revenue model" },
-    { name: "path402_evaluate", desc: "Budget check — should the agent buy? Returns ROI estimate" },
-    { name: "path402_acquire", desc: "Pay and receive token + content" },
-    { name: "path402_serve", desc: "Serve content to a requester and earn revenue" },
+    { name: "path402_discover", desc: "Probe a $address — get pricing, supply, revenue model", strike: 3 as const },
+    { name: "path402_evaluate", desc: "Budget check — should the agent buy? Returns ROI estimate", strike: 2 as const },
+    { name: "path402_acquire", desc: "Pay and receive token + content", strike: 3 as const },
+    { name: "path402_serve", desc: "Serve content to a requester and earn revenue", strike: 2 as const },
     { name: "path402_wallet", desc: "View balance, tokens held, total spent/earned" },
-    { name: "path402_economics", desc: "Deep dive into breakeven, ROI projections" },
-    { name: "path402_batch_discover", desc: "Discover multiple $addresses at once" },
-    { name: "path402_price_schedule", desc: "See how price decays with supply" },
+    { name: "path402_economics", desc: "Deep dive into breakeven, ROI projections", strike: 2 as const },
+    { name: "path402_batch_discover", desc: "Discover multiple $addresses at once", strike: 3 as const },
+    { name: "path402_price_schedule", desc: "See how price decays with supply", strike: 3 as const },
     { name: "path402_set_budget", desc: "Configure the agent's spending budget" },
   ];
 
   const resources = [
     { href: "https://github.com/b0ase/path402", title: "GitHub Repository", desc: "Source code and issues", external: true },
     { href: "https://www.npmjs.com/package/path402", title: "npm Package", desc: "Install and use", external: true },
-    { href: "/exchange", title: "Exchange", desc: "Discover and acquire tokens", external: false },
-    { href: "https://b0ase.com/exchange", title: "Live Exchange", desc: "Trade real tokens at b0ase.com", external: true },
   ];
 
   return (
@@ -104,6 +94,7 @@ export default function DocsPage() {
               Read Full Specification →
             </Link>
           </motion.div>
+          <ResearchArchive />
         </motion.div>
 
         {/* Table of Contents */}
@@ -143,10 +134,10 @@ export default function DocsPage() {
         >
           <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">What is $402?</h2>
           <p className="text-zinc-400 mb-4 leading-relaxed">
-            $402 is a protocol that turns any URL path into a priced, tokenised market. Put a{" "}
+            <del>$402 is a protocol that turns any URL path into a priced, tokenised market. Put a{" "}
             <code className="text-zinc-900 dark:text-white bg-zinc-900 px-2 py-1 ">$</code> in front of a path segment
             and it becomes an economic object with a price curve, a supply count, holders who serve
-            the content, and revenue that flows to participants.
+            the content, and revenue that flows to participants.</del><A n={2} /><A n={3} />
           </p>
           <p className="text-zinc-400 mb-4 leading-relaxed">
             The name combines:
@@ -169,7 +160,8 @@ export default function DocsPage() {
           variants={fadeIn}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">$addresses</h2>
+          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><del>$addresses</del><A n={3} /></h2>
+          <div className="line-through opacity-60">
           <p className="text-zinc-400 mb-4 leading-relaxed">
             Content behind <code className="text-zinc-900 dark:text-white bg-zinc-900 px-2 py-1 ">$</code> path segments
             is $402-gated. Each segment is an independent market.
@@ -186,6 +178,7 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
             Each <code className="text-zinc-900 dark:text-white bg-zinc-900 px-1 ">$</code> segment creates a new market
             with its own price curve, supply, and token holders.
           </p>
+          </div>
         </motion.section>
 
         {/* Pricing Models */}
@@ -201,9 +194,9 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
             className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"
             variants={fadeIn}
           >
-            Pricing Models
+            <del>Pricing Models</del><A n={2} /><A n={3} />
           </motion.h2>
-          <div className="space-y-4">
+          <div className="space-y-4 line-through opacity-60">
             {pricingModels.map((model, i) => (
               <motion.div
                 key={i}
@@ -235,127 +228,15 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
           variants={fadeIn}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">Issuer Verification</h2>
+          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><del>Issuer Verification</del><A n={3} /></h2>
           <p className="text-zinc-400 mb-6 leading-relaxed">
-            Issuers must prove domain control (DNS + well-known) and bind it to a BSV address
-            with an on-chain signature. Use this panel to generate the template and check status.
-            Full spec: <Link className="text-blue-400 hover:text-blue-300" href="/docs/domain-verification">Domain Verification</Link>
+            <del>Issuers must prove domain control (DNS + well-known) and bind it to a BSV address
+            with an on-chain signature. Use this panel to generate the template and check status.</del><A n={3} />
+            {" "}Full spec: <Link className="text-blue-400 hover:text-blue-300" href="/docs/domain-verification">Domain Verification</Link>
           </p>
-
-          <div className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-zinc-950">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-              <div>
-                <label className="text-xs uppercase tracking-widest text-zinc-500">Domain</label>
-                <input
-                  className="w-full mt-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white"
-                  placeholder="example.com"
-                  value={domainInput}
-                  onChange={(e) => setDomainInput(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="text-xs uppercase tracking-widest text-zinc-500">Handle</label>
-                <input
-                  className="w-full mt-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white"
-                  placeholder="@handle"
-                  value={handleInput}
-                  onChange={(e) => setHandleInput(e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="text-xs uppercase tracking-widest text-zinc-500">Issuer Address</label>
-                <input
-                  className="w-full mt-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white"
-                  placeholder="1ABC..."
-                  value={issuerAddressInput}
-                  onChange={(e) => setIssuerAddressInput(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3 mb-4">
-              <button
-                className="px-4 py-2 bg-zinc-900 text-white text-xs uppercase tracking-widest"
-                onClick={async () => {
-                  setIssuerLoading(true);
-                  setIssuerError(null);
-                  setTemplateResult(null);
-                  try {
-                    const res = await fetch('/api/domain/verify-template', {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({
-                        domain: domainInput,
-                        handle: handleInput,
-                        issuer_address: issuerAddressInput,
-                      }),
-                    });
-                    const data = await res.json();
-                    if (!res.ok) {
-                      throw new Error(data.error || 'Failed to generate template');
-                    }
-                    setTemplateResult(JSON.stringify(data, null, 2));
-                  } catch (err) {
-                    setIssuerError(err instanceof Error ? err.message : 'Failed to generate template');
-                  } finally {
-                    setIssuerLoading(false);
-                  }
-                }}
-                disabled={issuerLoading}
-              >
-                {issuerLoading ? 'Generating...' : 'Generate Template'}
-              </button>
-              <button
-                className="px-4 py-2 border border-zinc-300 dark:border-zinc-700 text-xs uppercase tracking-widest text-zinc-700 dark:text-zinc-300"
-                onClick={async () => {
-                  setIssuerLoading(true);
-                  setIssuerError(null);
-                  setVerifyResult(null);
-                  try {
-                    const res = await fetch('/api/domain/verify', {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({
-                        domain: domainInput,
-                        handle: handleInput,
-                        issuer_address: issuerAddressInput,
-                      }),
-                    });
-                    const data = await res.json();
-                    if (!res.ok) {
-                      throw new Error(data.error || 'Failed to verify domain');
-                    }
-                    setVerifyResult(JSON.stringify(data, null, 2));
-                  } catch (err) {
-                    setIssuerError(err instanceof Error ? err.message : 'Failed to verify domain');
-                  } finally {
-                    setIssuerLoading(false);
-                  }
-                }}
-                disabled={issuerLoading}
-              >
-                Check Verification
-              </button>
-            </div>
-
-            {issuerError && (
-              <div className="text-red-500 text-sm mb-3">{issuerError}</div>
-            )}
-
-            {templateResult && (
-              <div className="mb-4">
-                <div className="text-xs uppercase tracking-widest text-zinc-500 mb-2">Template</div>
-                <pre className="bg-black text-zinc-200 text-xs p-4 overflow-x-auto">{templateResult}</pre>
-              </div>
-            )}
-
-            {verifyResult && (
-              <div>
-                <div className="text-xs uppercase tracking-widest text-zinc-500 mb-2">Verification Result</div>
-                <pre className="bg-black text-zinc-200 text-xs p-4 overflow-x-auto">{verifyResult}</pre>
-              </div>
-            )}
-          </div>
+          <p className="text-zinc-500 text-sm">
+            The template and verification panel that stood here called the domain endpoints, which are retired. It has been removed.
+          </p>
         </motion.section>
 
         {/* MCP Server */}
@@ -429,7 +310,7 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
                     whileHover={{ backgroundColor: "rgba(255,255,255,0.02)" }}
                   >
                     <td className="py-3 font-mono text-blue-400">{tool.name}</td>
-                    <td className="py-3">{tool.desc}</td>
+                    <td className="py-3">{tool.strike ? <><del>{tool.desc}</del><A n={tool.strike} /></> : tool.desc}</td>
                   </motion.tr>
                 ))}
               </tbody>
@@ -447,7 +328,8 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
           variants={fadeIn}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">Self-Funding Agents</h2>
+          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><del>Self-Funding Agents</del><A n={2} /></h2>
+          <div className="line-through opacity-60">
           <p className="text-zinc-400 mb-4 leading-relaxed">
             The vision: an AI agent that starts with a small balance and grows it by:
           </p>
@@ -469,6 +351,7 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
             <li><strong className="text-zinc-900 dark:text-white">Serve actively:</strong> Revenue only flows when you serve and provide BRC-104 proof.</li>
             <li><strong className="text-zinc-900 dark:text-white">Monitor ROI:</strong> Use path402_servable to track performance and BRC-24 signals.</li>
           </ul>
+          </div>
         </motion.section>
 
         {/* Links */}

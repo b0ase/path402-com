@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
+import { ResearchArchive, A } from '@/components/ResearchArchive';
 
 type Block =
   | { type: 'heading'; level: number; text: string }
@@ -87,6 +88,11 @@ export default function DomainVerificationDocPage() {
   const filePath = path.join(process.cwd(), 'docs', 'DOMAIN_VERIFICATION.md');
   const raw = fs.readFileSync(filePath, 'utf8');
   const blocks = parseMarkdown(raw);
+  // 8 Dec 2026: domain tokens are retired [A3] and the helper endpoints now answer 410 Gone [A1]. The source document is
+  // unchanged; the intro and everything from "Helper Endpoints" on are shown struck through.
+  const retiredFrom = blocks.findIndex((b) => b.type === 'heading' && b.text === 'Helper Endpoints');
+  const isStruck = (idx: number) => retiredFrom >= 0 && idx >= retiredFrom;
+  const isIntro = (idx: number) => idx === blocks.findIndex((b) => b.type === 'paragraph');
 
   return (
     <div className="min-h-screen bg-white dark:bg-black pt-20">
@@ -96,6 +102,7 @@ export default function DomainVerificationDocPage() {
             ← Back to Docs
           </Link>
           <h1 className="text-5xl font-bold text-zinc-900 dark:text-white">Domain Verification</h1>
+          <ResearchArchive />
         </div>
 
         <div className="space-y-6">
@@ -104,28 +111,29 @@ export default function DomainVerificationDocPage() {
               const level = Math.min(block.level + 1, 6);
               const Tag = level === 2 ? 'h2' : level === 3 ? 'h3' : level === 4 ? 'h4' : level === 5 ? 'h5' : 'h6';
               return (
-                <Tag key={idx} className="text-zinc-900 dark:text-white font-bold text-2xl">
-                  {block.text}
+                <Tag key={idx} className={`text-zinc-900 dark:text-white font-bold text-2xl ${isStruck(idx) ? 'opacity-60' : ''}`}>
+                  {isStruck(idx) ? <del>{block.text}</del> : block.text}
+                  {idx === retiredFrom && <A n={1} />}
                 </Tag>
               );
             }
             if (block.type === 'paragraph') {
               return (
-                <p key={idx} className="text-zinc-400 leading-relaxed">
-                  {block.text}
+                <p key={idx} className={`text-zinc-400 leading-relaxed ${isStruck(idx) ? 'line-through opacity-60' : ''}`}>
+                  {isIntro(idx) ? <><del>{block.text}</del><A n={3} /></> : block.text}
                 </p>
               );
             }
             if (block.type === 'code') {
               return (
-                <pre key={idx} className="bg-zinc-900 text-zinc-200 text-sm p-4 overflow-x-auto">
+                <pre key={idx} className={`bg-zinc-900 text-zinc-200 text-sm p-4 overflow-x-auto ${isStruck(idx) ? 'line-through opacity-60' : ''}`}>
                   {block.text}
                 </pre>
               );
             }
             if (block.type === 'ul') {
               return (
-                <ul key={idx} className="list-disc list-inside text-zinc-400 space-y-2">
+                <ul key={idx} className={`list-disc list-inside text-zinc-400 space-y-2 ${isStruck(idx) ? 'line-through opacity-60' : ''}`}>
                   {block.items.map((item, itemIdx) => (
                     <li key={itemIdx}>{item}</li>
                   ))}
@@ -134,7 +142,7 @@ export default function DomainVerificationDocPage() {
             }
             if (block.type === 'ol') {
               return (
-                <ol key={idx} className="list-decimal list-inside text-zinc-400 space-y-2">
+                <ol key={idx} className={`list-decimal list-inside text-zinc-400 space-y-2 ${isStruck(idx) ? 'line-through opacity-60' : ''}`}>
                   {block.items.map((item, itemIdx) => (
                     <li key={itemIdx}>{item}</li>
                   ))}

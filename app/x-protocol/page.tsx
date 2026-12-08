@@ -2,9 +2,10 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { marked } from 'marked';
 import type { Metadata } from 'next';
+import { ResearchArchive } from '@/components/ResearchArchive';
 
 export const metadata: Metadata = {
-  title: '$402 — The X Protocol: x401 / x402 / x403',
+  title: 'The X Protocol: x401 / x402 / x403 (research archive) — PATH402',
   description: 'Three DNS records. Three subdomains. Identity (x401), Payment (x402), and Conditions (x403) for any website on earth. The MX record model applied to the programmable web.',
   openGraph: {
     title: '$402 — x401 / x402 / x403',
@@ -19,10 +20,27 @@ export const metadata: Metadata = {
   },
 };
 
+// The source file is the inscribed document (its SHA-256 is shown below), so it stays byte-for-byte unchanged.
+// The 8 Dec 2026 strikes are applied here, at render time: each exact phrase is struck and marked with its amendment.
+const STRIKES: Array<[string, 2 | 3 | 4]> = [
+  ['Revenue share on strand mints originating from your domain', 2],
+  ['Tokens are tradeable — sell access you no longer need', 3],
+  ['Cross-site purchasing power (tokens work on any x402-enabled site)', 3],
+  ['More paywalled content → more users need x402 tokens', 4],
+  ['More token demand → higher token price → more miners index', 4],
+];
+
+function strike(markdown: string): string {
+  return STRIKES.reduce(
+    (md, [text, n]) => md.split(text).join(`~~${text}~~<sup><a href="#amendment-${n}">[A${n}]</a></sup>`),
+    markdown,
+  );
+}
+
 function getWhitepaper() {
   const filePath = resolve(process.cwd(), 'docs/X-PROTOCOL-WHITEPAPER.md');
   const markdown = readFileSync(filePath, 'utf-8');
-  return marked.parse(markdown);
+  return marked.parse(strike(markdown));
 }
 
 export default function XProtocolPage() {
@@ -79,6 +97,7 @@ export default function XProtocolPage() {
 
       {/* Whitepaper content */}
       <article className="max-w-6xl mx-auto px-3 py-8 md:py-14">
+        <ResearchArchive />
         <style>{`
           .wp h1 {
             font-family: var(--font-orbitron), monospace;
@@ -220,6 +239,13 @@ export default function XProtocolPage() {
             border-bottom: 1px solid rgb(24, 24, 27);
             color: rgb(161, 161, 170);
             vertical-align: top;
+          }
+          .wp del {
+            opacity: 0.6;
+          }
+          .wp sup a {
+            color: rgb(220, 38, 38);
+            font-weight: 700;
           }
           .wp tbody tr:hover {
             background: rgba(59, 130, 246, 0.03);

@@ -56,7 +56,7 @@ describe('retired routes answer 410 to everything', () => {
         expect(typeof handler).toBe('function');
         const res = await handler(attackRequest(method), ctx);
         expect(res.status).toBe(410);
-        expect(await res.json()).toEqual({ error: 'This endpoint is retired.' });
+        expect(await res.json()).toEqual({ error: 'retired', detail: 'PATH402 was retired on 8 Dec 2026.' });
         expect(res.headers.get('cache-control')).toBe('no-store');
       });
     }

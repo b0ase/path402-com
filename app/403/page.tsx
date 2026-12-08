@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { ResearchArchive, A } from '@/components/ResearchArchive';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -40,6 +41,10 @@ const slideRight = {
 export default function Page403() {
   return (
     <div className="min-h-screen bg-white dark:bg-black text-zinc-900 dark:text-white">
+
+      <div className="max-w-4xl mx-auto px-6 pt-6">
+        <ResearchArchive />
+      </div>
 
       {/* ═══ HERO ═══ */}
       <section className="relative min-h-[80vh] flex flex-col justify-center overflow-hidden bg-black">
@@ -346,7 +351,7 @@ export default function Page403() {
               {
                 code: '402',
                 title: 'Payment',
-                desc: 'Follow the money. Tokenized content access, bonding curve pricing, AI-native micropayments.',
+                desc: <><del>Follow the money. Tokenized content access, bonding curve pricing,</del><A n={3} /> AI-native micropayments.</>,
                 color: 'text-green-500',
                 borderColor: 'border-green-500/20',
                 href: 'https://path402.com',
@@ -412,7 +417,7 @@ export default function Page403() {
               },
               {
                 title: 'Subscriber-Only',
-                desc: 'Gate content behind token ownership. Hold 10 $PATH tokens? You get access. No subscription service, no recurring billing.',
+                desc: <><del>Gate content behind token ownership. Hold 10 $PATH tokens? You get access. No subscription service, no recurring billing.</del><A n={3} /></>,
                 tag: 'access',
               },
               {

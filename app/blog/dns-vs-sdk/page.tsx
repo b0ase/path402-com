@@ -2,6 +2,8 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { marked } from 'marked';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ResearchArchive } from '@/components/ResearchArchive';
 
 export const metadata: Metadata = {
   title: 'DNS vs SDK: The x402 Question — $402',
@@ -34,9 +36,9 @@ export default function DnsVsSdkPage() {
       <div className="sticky top-0 z-50 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-black/80 backdrop-blur-md">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <a href="/" className="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-zinc-500 hover:text-white transition-colors">
+            <Link href="/" className="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-zinc-500 hover:text-white transition-colors">
               $402
-            </a>
+            </Link>
             <span className="text-zinc-700">/</span>
             <span className="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-zinc-500">
               Blog
@@ -77,6 +79,7 @@ export default function DnsVsSdkPage() {
 
       {/* Article content */}
       <article className="max-w-4xl mx-auto px-4 pb-14">
+        <ResearchArchive />
         <style>{`
           .blog h2 {
             font-family: var(--font-orbitron), monospace;
@@ -151,6 +154,8 @@ export default function DnsVsSdkPage() {
             margin: 1.5rem 0;
             color: rgb(113, 113, 122);
           }
+          .blog del { opacity: 0.6; }
+          .blog sup a { color: rgb(220, 38, 38); font-weight: 700; }
           .blog hr {
             border: none;
             border-top: 1px solid rgb(39, 39, 42);

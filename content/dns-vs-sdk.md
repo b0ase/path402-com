@@ -80,7 +80,7 @@ DNS records don't need maintenance. They just resolve.
 ## What's Live Today
 
 - **path401.com** — Identity verification via OAuth, strand minting, key chain management
-- **path402.com** — Content payment, token-gated access, cross-chain settlement, MCP server for AI agents
+- ~~**path402.com** — Content payment, token-gated access, cross-chain settlement, MCP server for AI agents~~<sup><a href="#amendment-1">[A1]</a></sup>
 - **path403.com** — Programmable conditions (designed, not yet coded)
 - **The X Protocol Whitepaper** — inscribed on BSV, permanently readable at path401.com/x-protocol
 

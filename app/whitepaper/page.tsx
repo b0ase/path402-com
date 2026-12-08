@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, Suspense } from 'react';
+import { ResearchArchive, A } from '@/components/ResearchArchive';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -46,6 +47,10 @@ function WhitepaperContent() {
               <Link href="/" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white text-xs uppercase tracking-widest mb-8 inline-block">
                 ← Back to Home
               </Link>
+            </motion.div>
+
+            <motion.div variants={fadeIn}>
+              <ResearchArchive className="max-w-3xl mb-8" />
             </motion.div>
 
             <motion.div
@@ -111,12 +116,12 @@ function WhitepaperContent() {
         <div className="max-w-7xl mx-auto">
           <h2 className="text-[10px] font-bold text-zinc-500 mb-6 uppercase tracking-widest">Abstract</h2>
           <p className="text-zinc-400 leading-relaxed">
-            We propose a protocol where any addressable endpoint—a person, a domain, an API—can become a <em className="text-zinc-900 dark:text-white">tokenized market</em>.
-            Mint <span className="text-blue-400 font-mono">$YOURNAME</span> and tokenize your attention. Mint <span className="text-blue-400 font-mono">$yourdomain.com</span> and tokenize your content.
-            Holders who stake become <em className="text-zinc-900 dark:text-white">partners</em>—running infrastructure,
-            indexing the blockchain, serving the registry, and earning serving revenue. The $402 protocol token is earned through Proof-of-Work mining (PoW20),
+            <del>We propose a protocol where any addressable endpoint—a person, a domain, an API—can become a <em className="text-zinc-900 dark:text-white">tokenized market</em>.
+            Mint <span className="text-blue-400 font-mono">$YOURNAME</span> and tokenize your attention. Mint <span className="text-blue-400 font-mono">$yourdomain.com</span> and tokenize your content.</del><A n={3} />{' '}
+            <del>Holders who stake become <em className="text-zinc-900 dark:text-white">partners</em>—running infrastructure,
+            indexing the blockchain, serving the registry, and earning serving revenue.</del><A n={2} /> The $402 protocol token is earned through Proof-of-Work mining (PoW20)<del>,
             and stakers who complete $401 identity verification receive a share of content revenue.
-            No separate classes. No central infrastructure. Just aligned incentives all the way down.
+            No separate classes. No central infrastructure. Just aligned incentives all the way down.</del><A n={2} />
           </p>
         </div>
       </section>
@@ -130,19 +135,19 @@ function WhitepaperContent() {
           </p>
           <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-8 text-center mb-6">
             <p className="text-2xl text-zinc-900 dark:text-white font-bold mb-2">
-              Any addressable endpoint is a market.
+              <del>Any addressable endpoint is a market.</del><A n={3} />
             </p>
             <p className="text-2xl text-zinc-900 dark:text-white font-bold mb-2">
-              Every buyer becomes a shareholder.
+              <del>Every buyer becomes a shareholder.</del><A n={2} />
             </p>
             <p className="text-2xl text-zinc-900 dark:text-white font-bold">
-              Every shareholder can become a partner.
+              <del>Every shareholder can become a partner.</del><A n={2} />
             </p>
           </div>
           <p className="text-zinc-400 leading-relaxed mb-4">
-            The <span className="text-zinc-900 dark:text-white font-mono">$</span> prefix marks a path as an economic entity. Two models, one protocol:
+            <del>The <span className="text-zinc-900 dark:text-white font-mono">$</span> prefix marks a path as an economic entity. Two models, one protocol:</del><A n={3} />
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 line-through opacity-60">
             <div className="border border-zinc-200 dark:border-zinc-800 p-4 bg-white dark:bg-black">
               <div className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3">Personal Tokens</div>
               <div className="space-y-1 font-mono text-blue-400">
@@ -163,7 +168,7 @@ function WhitepaperContent() {
             </div>
           </div>
           <p className="text-zinc-400 leading-relaxed">
-            Each is a separate market with its own tokens, price curve, and shareholders. The same primitive works for human attention and digital assets.
+            <del>Each is a separate market with its own tokens, price curve, and shareholders. The same primitive works for human attention and digital assets.</del><A n={3} />
           </p>
         </div>
       </section>
@@ -171,7 +176,8 @@ function WhitepaperContent() {
       {/* The Flywheel */}
       <section className="py-16 px-6 border-b border-zinc-200 dark:border-zinc-900">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-6 uppercase tracking-wide">The Flywheel</h2>
+          <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-6 uppercase tracking-wide"><del>The Flywheel</del><A n={2} /></h2>
+          <div className="line-through opacity-60">
           <p className="text-zinc-400 leading-relaxed mb-6">
             The $402 protocol creates a self-reinforcing cycle:
           </p>
@@ -210,6 +216,7 @@ function WhitepaperContent() {
             <strong className="text-zinc-900 dark:text-white">Every role is the same person at different stages.</strong> A buyer
             becomes a holder becomes a staker becomes a partner. No separate classes. The path is open to everyone.
           </p>
+          </div>
         </div>
       </section>
 
@@ -217,7 +224,8 @@ function WhitepaperContent() {
       <section className="py-16 px-6 border-b border-zinc-200 dark:border-zinc-900">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">Step 1</h2>
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Attributed Access Model</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6"><del>Attributed Access Model</del><A n={2} /><A n={3} /></h3>
+          <div className="line-through opacity-60">
 
           <p className="text-zinc-400 leading-relaxed mb-6">
             Old micropayment model: pay a fixed price, get access, done. No reason to be early. No network effect.
@@ -271,6 +279,7 @@ function WhitepaperContent() {
           <p className="text-zinc-400 leading-relaxed">
             Users are incentivized to discover content early because they get more tokens per unit spent and can profit from latecomers.
           </p>
+          </div>
         </div>
       </section>
 
@@ -278,7 +287,8 @@ function WhitepaperContent() {
       <section className="py-16 px-6 border-b border-zinc-200 dark:border-zinc-900">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">Step 2</h2>
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Compliance and Dividends</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6"><del>Compliance and Dividends</del><A n={2} /></h3>
+          <div className="line-through opacity-60">
 
           <p className="text-zinc-400 leading-relaxed mb-6">
             Access tokens are permissionless — anyone can hold and trade them. But governance and revenue rights require identity attribution via the $401 protocol. This is the distinction that makes $402 a legitimate nominee structure rather than a prohibited bearer instrument.
@@ -325,6 +335,7 @@ function WhitepaperContent() {
           <p className="text-zinc-400 leading-relaxed">
             The registry only updates when a new holder stakes and completes KYC. Tokens transfer freely between wallets — the site doesn't track transfers. Identity attribution happens at the point of staking, not at the point of transfer.
           </p>
+          </div>
         </div>
       </section>
 
@@ -332,7 +343,8 @@ function WhitepaperContent() {
       <section className="py-16 px-6 border-b border-zinc-200 dark:border-zinc-900">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">Step 3</h2>
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Pricing Curves</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6"><del>Pricing Curves</del><A n={3} /><A n={4} /></h3>
+          <div className="line-through opacity-60">
 
           <p className="text-zinc-400 leading-relaxed mb-6">
             $402 doesn't mandate one pricing model. It defines <em className="text-zinc-900 dark:text-white">how to express</em> pricing models.
@@ -361,6 +373,7 @@ function WhitepaperContent() {
           <p className="text-zinc-400 leading-relaxed">
             Other models: <span className="font-mono text-blue-400">fixed</span>, <span className="font-mono text-blue-400">linear</span>, <span className="font-mono text-blue-400">exponential</span>, <span className="font-mono text-blue-400">bonding_curve</span>. The curve is the economic constitution of the token.
           </p>
+          </div>
         </div>
       </section>
 
@@ -371,7 +384,7 @@ function WhitepaperContent() {
           <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Paths as Economic Entities</h3>
 
           <p className="text-zinc-400 leading-relaxed mb-6">
-            Every URL path can become a tokenized entity. The <span className="font-mono text-zinc-900 dark:text-white">$</span> prefix means: "this path is a shareholder business."
+            <del>Every URL path can become a tokenized entity. The <span className="font-mono text-zinc-900 dark:text-white">$</span> prefix means: "this path is a shareholder business."</del><A n={2} />
           </p>
 
           <pre className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-6 text-sm overflow-x-auto text-zinc-400 mb-6">
@@ -387,7 +400,7 @@ $charlie.com/$alice/$blog/$post-1   → Specific deliverable`}
           <ul className="space-y-2 text-zinc-400 mb-6">
             <li className="flex gap-3">
               <span className="text-blue-400">→</span>
-              <span>A <strong className="text-zinc-900 dark:text-white">token</strong> — freely tradeable access instrument</span>
+              <span><del>A <strong className="text-zinc-900 dark:text-white">token</strong> — freely tradeable access instrument</del><A n={3} /></span>
             </li>
             <li className="flex gap-3">
               <span className="text-blue-400">→</span>
@@ -395,15 +408,15 @@ $charlie.com/$alice/$blog/$post-1   → Specific deliverable`}
             </li>
             <li className="flex gap-3">
               <span className="text-blue-400">→</span>
-              <span>A <strong className="text-zinc-900 dark:text-white">pricing curve</strong> — determines cost of entry</span>
+              <span><del>A <strong className="text-zinc-900 dark:text-white">pricing curve</strong> — determines cost of entry</del><A n={3} /></span>
             </li>
             <li className="flex gap-3">
               <span className="text-blue-400">→</span>
-              <span>A <strong className="text-zinc-900 dark:text-white">registry</strong> — list of shareholders</span>
+              <span><del>A <strong className="text-zinc-900 dark:text-white">registry</strong> — list of shareholders</del><A n={2} /></span>
             </li>
             <li className="flex gap-3">
               <span className="text-blue-400">→</span>
-              <span>A <strong className="text-zinc-900 dark:text-white">revenue stream</strong> — entry fees flow to shareholders</span>
+              <span><del>A <strong className="text-zinc-900 dark:text-white">revenue stream</strong> — entry fees flow to shareholders</del><A n={2} /></span>
             </li>
           </ul>
 
@@ -426,7 +439,8 @@ $charlie.com/$alice/$blog/$post-1   → Specific deliverable`}
       <section className="py-16 px-6 border-b border-zinc-200 dark:border-zinc-900">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">Step 5</h2>
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Hierarchical Ownership</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6"><del>Hierarchical Ownership</del><A n={2} /><A n={3} /></h3>
+          <div className="line-through opacity-60">
 
           <p className="text-zinc-400 leading-relaxed mb-6">
             A domain is a business with a corporate structure. Child paths are subsidiaries.
@@ -471,6 +485,7 @@ Every / in the path is a business relationship with revenue flowing UP.`}
             <strong className="text-zinc-900 dark:text-white">Root access:</strong> A majority shareholder in the root has access to everything underneath.
             The CEO doesn't need to buy tickets to their own products.
           </p>
+          </div>
         </div>
       </section>
 
@@ -508,15 +523,15 @@ Every / in the path is a business relationship with revenue flowing UP.`}
               <tbody className="text-zinc-400">
                 <tr className="border-b border-zinc-800">
                   <td className="py-3 font-mono text-blue-400">$402-curves</td>
-                  <td className="py-3">sqrt_decay, linear, exponential, bonding</td>
+                  <td className="py-3"><del>sqrt_decay, linear, exponential, bonding</del><A n={3} /></td>
                 </tr>
                 <tr className="border-b border-zinc-800">
                   <td className="py-3 font-mono text-blue-400">$402-compliance</td>
-                  <td className="py-3">KYC, staking, dividends, registry</td>
+                  <td className="py-3"><del>KYC, staking, dividends, registry</del><A n={2} /></td>
                 </tr>
                 <tr className="border-b border-zinc-800">
                   <td className="py-3 font-mono text-blue-400">$402-hierarchy</td>
-                  <td className="py-3">Parent/child relationships, revenue flow</td>
+                  <td className="py-3"><del>Parent/child relationships, revenue flow</del><A n={2} /></td>
                 </tr>
                 <tr className="border-b border-zinc-800">
                   <td className="py-3 font-mono text-blue-400">$402-containers</td>
@@ -524,7 +539,7 @@ Every / in the path is a business relationship with revenue flowing UP.`}
                 </tr>
                 <tr>
                   <td className="py-3 font-mono text-blue-400">$402-governance</td>
-                  <td className="py-3">Voting rights, proposals</td>
+                  <td className="py-3"><del>Voting rights, proposals</del><A n={2} /></td>
                 </tr>
               </tbody>
             </table>
@@ -541,7 +556,8 @@ Every / in the path is a business relationship with revenue flowing UP.`}
       <section className="py-16 px-6 border-b border-zinc-200 dark:border-zinc-900">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">Step 7</h2>
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Staking Partners</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6"><del>Staking Partners</del><A n={2} /></h3>
+          <div className="line-through opacity-60">
 
           <p className="text-zinc-400 leading-relaxed mb-6">
             Who runs the infrastructure? Who indexes the blockchain? Who serves the registry?
@@ -589,6 +605,7 @@ Large editor ($charlie.com with 20 writers):
             <strong className="text-zinc-900 dark:text-white">No central indexer needed.</strong> Every domain has partners with incentives to keep it running.
             The network becomes self-sustaining.
           </p>
+          </div>
         </div>
       </section>
 
@@ -598,7 +615,8 @@ Large editor ($charlie.com with 20 writers):
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">Step 8</h2>
           <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">AI Agents and Protocol Interoperability</h3>
 
-          <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest">The Bigger Vision</h4>
+          <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest"><del>The Bigger Vision</del><A n={2} /></h4>
+          <div className="line-through opacity-60">
           <p className="text-zinc-400 leading-relaxed mb-4">
             $402 proposes something radical: <strong className="text-zinc-900 dark:text-white">the domain name becomes the ticker symbol</strong>.
           </p>
@@ -613,6 +631,7 @@ $402:       $google.com        → Domain IS the equity`}
             Every company already owns their domain. With $402, that domain becomes their cap table.
             Stock exchanges become legacy infrastructure.
           </p>
+          </div>
 
           <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest">x402 vs $402</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
@@ -629,16 +648,16 @@ $402:       $google.com        → Domain IS the equity`}
               <div className="text-zinc-500 text-xs uppercase tracking-widest mb-2">$402 (This Protocol)</div>
               <div className="text-zinc-900 dark:text-white mb-2">Economic Model</div>
               <ul className="text-zinc-400 text-sm space-y-1">
-                <li>• Pricing curves, hierarchy</li>
-                <li>• Shareholder registry</li>
-                <li>• "What do they own?"</li>
+                <li><del>• Pricing curves, hierarchy</del><A n={3} /></li>
+                <li><del>• Shareholder registry</del><A n={2} /></li>
+                <li><del>• "What do they own?"</del><A n={2} /></li>
               </ul>
             </div>
           </div>
           <p className="text-zinc-400 leading-relaxed mb-6">
             <strong className="text-zinc-900 dark:text-white">$402 sits on top of x402.</strong> We don't compete with x402 — we complete it.
-            Coinbase built x402 for micropayments. $402 adds the economics that make it a platform for internet-native equity.
-            A key distinction: x402 has no identity layer — it verifies payment, not payer. $402 integrates the <span className="font-mono text-blue-400">$401</span> identity protocol, which is what makes governance and revenue attribution legally operable and distinguishes $402 tokens from anonymous payment instruments.
+            <del>Coinbase built x402 for micropayments. $402 adds the economics that make it a platform for internet-native equity.
+            A key distinction: x402 has no identity layer — it verifies payment, not payer. $402 integrates the <span className="font-mono text-blue-400">$401</span> identity protocol, which is what makes governance and revenue attribution legally operable and distinguishes $402 tokens from anonymous payment instruments.</del><A n={2} />
           </p>
 
           <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest">AI Agents as First-Class Participants</h4>
@@ -668,18 +687,19 @@ $402:       $google.com        → Domain IS the equity`}
                 </tr>
                 <tr>
                   <td className="py-3">Emotion-driven</td>
-                  <td className="py-3 text-green-400">Data-driven ROI</td>
+                  <td className="py-3 text-green-400"><del>Data-driven ROI</del><A n={2} /></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <p className="text-zinc-400 leading-relaxed mb-4">
-            <strong className="text-zinc-900 dark:text-white">Self-funding agents:</strong> An agent that stakes early, runs infrastructure,
-            and earns from new buyers can recover its investment and become profitable. The first agents to stake have the best economics.
+            <del><strong className="text-zinc-900 dark:text-white">Self-funding agents:</strong> An agent that stakes early, runs infrastructure,
+            and earns from new buyers can recover its investment and become profitable. The first agents to stake have the best economics.</del><A n={2} />
           </p>
 
-          <pre className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-6 text-sm overflow-x-auto text-zinc-400 mb-6">
+          <A n={2} /><A n={3} />
+          <pre className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-6 text-sm overflow-x-auto text-zinc-400 mb-6 line-through opacity-60">
             {`npm install path402-mcp-server
 
 Discovery:  path402_discover, path402_economics
@@ -687,7 +707,8 @@ Acquire:    path402_acquire, path402_wallet
 Stake:      path402_stake, path402_serve`}
           </pre>
 
-          <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest">The End State</h4>
+          <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest"><del>The End State</del><A n={2} /></h4>
+          <div className="line-through opacity-60">
           <p className="text-zinc-400 leading-relaxed mb-4">
             Coinbase could issue <span className="font-mono text-blue-400">$coinbase.com</span> via $402.
             Their domain becomes their cap table. Every user becomes a potential shareholder. The NYSE listing becomes secondary.
@@ -695,6 +716,7 @@ Stake:      path402_stake, path402_serve`}
           <p className="text-zinc-900 dark:text-white leading-relaxed">
             This is not competing with Coinbase. This is offering Coinbase a better model.
           </p>
+          </div>
         </div>
       </section>
 
@@ -764,7 +786,8 @@ Result: Big indexers can't hide. Users know who they're trusting.`}
             Users can compare nodes and choose who to trust, because PoW forces them to be visible.
           </p>
 
-          <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest">Token as Perpetual Access</h4>
+          <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest"><del>Token as Perpetual Access</del><A n={2} /></h4>
+          <div className="line-through opacity-60">
           <p className="text-zinc-400 leading-relaxed mb-4">
             The token model works like a <strong className="text-zinc-900 dark:text-white">shareholder meeting pass</strong>:
           </p>
@@ -806,6 +829,7 @@ Result: Big indexers can't hide. Users know who they're trusting.`}
             The token is a <strong className="text-zinc-900 dark:text-white">perpetual pass</strong> because the content is a <strong className="text-zinc-900 dark:text-white">living stream</strong>.
             Shareholder meetings provide ongoing value as long as you hold shares. $402 content works the same way.
           </p>
+          </div>
 
           <h4 className="text-xs font-bold text-zinc-500 mb-3 uppercase tracking-widest">Browser as Wallet (BRC-100)</h4>
           <p className="text-zinc-400 leading-relaxed mb-4">
@@ -855,11 +879,11 @@ Layer 1: BSV-21 + PoW20 HTM  ← Token standard + Hash-to-Mint
     ↓
 Layer 2: path402d Network     ← Indexers serving content
     ↓
-Layer 3: $401 Identity        ← KYC for staking revenue
+`}<del>{`Layer 3: $401 Identity        ← KYC for staking revenue`}</del><A n={2} />{`
     ↓
 Interface: BRC-100            ← Browser ↔ path402d
     ↓
-Application: $402 Protocol    ← Paths, tokens, revenue`}
+`}<del>{`Application: $402 Protocol    ← Paths, tokens, revenue`}</del><A n={2} />
           </pre>
 
           <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-6 text-center">
@@ -872,7 +896,7 @@ Application: $402 Protocol    ← Paths, tokens, revenue`}
               path402d start
             </p>
             <p className="text-zinc-500 text-sm">
-              Index the blockchain. Serve content. Earn rewards.
+              Index the blockchain. Serve content. <del>Earn rewards.</del><A n={2} />
             </p>
           </div>
         </div>
@@ -882,7 +906,8 @@ Application: $402 Protocol    ← Paths, tokens, revenue`}
       <section className="py-16 px-6 border-b border-zinc-200 dark:border-zinc-900">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">Step 10</h2>
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">The Content Market: Narratives as Assets</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6"><del>The Content Market: Narratives as Assets</del><A n={3} /></h3>
+          <div className="line-through opacity-60">
 
           <p className="text-zinc-400 leading-relaxed mb-6">
             Content isn't just consumed. It's <strong className="text-zinc-900 dark:text-white">traded</strong>. Each inscription is a speculative asset
@@ -1039,6 +1064,7 @@ Suppression FUNDS the person being silenced.`}
             <strong className="text-zinc-900 dark:text-white">The result:</strong> A speculative content market where economic demand
             is the quality signal. Multiple agendas compete through capital. The agenda war becomes visible, economic, and honest.
           </p>
+          </div>
         </div>
       </section>
 
@@ -1046,7 +1072,8 @@ Suppression FUNDS the person being silenced.`}
       <section className="py-16 px-6 border-b border-zinc-200 dark:border-zinc-900">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">Step 11</h2>
-          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Personal Tokens: The Attention Economy</h3>
+          <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6"><del>Personal Tokens: The Attention Economy</del><A n={3} /><A n={2} /></h3>
+          <div className="line-through opacity-60">
 
           <p className="text-zinc-400 leading-relaxed mb-6">
             So far, we've talked about tokenizing <em className="text-zinc-900 dark:text-white">content</em>.
@@ -1260,6 +1287,7 @@ Each serve generates a **BRC-104 Signed Stamp**, which is gossiped via **BRC-22 
               1 billion tokens. Fixed supply. Your attention, tokenized.
             </p>
           </div>
+          </div>
         </div>
       </section>
 
@@ -1355,12 +1383,12 @@ x-bsv-payment: { transaction, derivationSuffix }`}
         <div className="max-w-7xl mx-auto">
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white mb-6 uppercase tracking-wide">Conclusion</h2>
           <p className="text-zinc-400 leading-relaxed mb-6">
-            The $402 protocol turns websites into shareholder businesses. Every visitor can become an owner.
-            Every owner can become a partner. Every partner helps run the infrastructure that makes the business work.
+            <del>The $402 protocol turns websites into shareholder businesses. Every visitor can become an owner.
+            Every owner can become a partner. Every partner helps run the infrastructure that makes the business work.</del><A n={2} />
           </p>
           <p className="text-zinc-400 leading-relaxed mb-6">
-            There are no separate classes—just the same person at different stages of commitment.
-            Buy, stake, serve, earn. The flywheel spins.
+            <del>There are no separate classes—just the same person at different stages of commitment.
+            Buy, stake, serve, earn. The flywheel spins.</del><A n={2} />
           </p>
           <p className="text-zinc-900 dark:text-white leading-relaxed text-lg">
             HTTP 402 was reserved for "future use" in 1999. That future is now.

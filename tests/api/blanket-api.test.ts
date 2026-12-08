@@ -3,8 +3,9 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { NextRequest } from 'next/server';
 
-// 18 Nov 2026 blanket retirement: the proxy answers 410 for every /api request except these read-only public GETs.
-const OPEN_API_GETS = ['/api/token/stats', '/api/token/onchain', '/api/price/bsv', '/api/tokens'];
+// 18 Nov 2026 blanket retirement, narrowed 8 Dec 2026 (PATH402 retired): the proxy answers 410 for every /api request
+// except these read-only public GETs.
+const OPEN_API_GETS = ['/api/token/onchain'];
 const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
 
 async function gate(): Promise<(req: NextRequest) => Response | Promise<Response>> {
@@ -32,13 +33,15 @@ function req(path: string, method: string, headers: Record<string, string> = {})
 }
 
 const isRetired = async (res: Response) =>
-  res.status === 410 && (await res.json()).error === 'This endpoint is retired.' && res.headers.get('cache-control') === 'no-store';
+  res.status === 410 &&
+  JSON.stringify(await res.json()) === JSON.stringify({ error: 'retired', detail: 'PATH402 was retired on 8 Dec 2026.' }) &&
+  res.headers.get('cache-control') === 'no-store';
 
 describe('blanket /api retirement in the proxy', () => {
   const files = routeFiles();
 
   it('finds the route files', () => {
-    expect(files.length).toBeGreaterThan(20);
+    expect(files.length).toBeGreaterThan(0);
   });
 
   it('every route file x every exported method is 410, except the allowlisted GETs', async () => {
@@ -83,6 +86,19 @@ describe('blanket /api retirement in the proxy', () => {
     expect(await isRetired(await proxy(req('/api/x402/settle', 'POST')))).toBe(true);
     // cap-table published stakers' KYC names with their handles
     expect(await isRetired(await proxy(req('/api/token/cap-table', 'GET')))).toBe(true);
+  });
+
+  it('8 Dec 2026: the retired product APIs (deleted or not) answer 410', async () => {
+    const proxy = await gate();
+    for (const path of [
+      '/api/stake', '/api/stake/claim', '/api/dividends/pending', '/api/dividends/distribute', '/api/domain/verify',
+      '/api/tokens', '/api/tokens/history', '/api/token/stats', '/api/token/price', '/api/token/buy', '/api/price/bsv',
+      '/api/mcp', '/api/content/resolve',
+    ]) {
+      for (const method of ['GET', 'POST']) {
+        expect(await isRetired(await proxy(req(path, method))), `${method} ${path}`).toBe(true);
+      }
+    }
   });
 
   it('the proxy runs on every path except static assets (so /API and encoded variants reach it)', () => {

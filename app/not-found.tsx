@@ -42,7 +42,7 @@ export default function NotFound() {
           className="space-y-3"
         >
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            The page you're looking for doesn't exist on this $402 protocol endpoint.
+            This page doesn&apos;t exist. PATH402 was retired on 8 December 2026; the research archive is still here.
           </p>
           <p className="text-xs text-zinc-500 font-mono">
             HTTP 404 — Resource Not Found
@@ -56,12 +56,6 @@ export default function NotFound() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="flex flex-col gap-3 pt-4"
         >
-          <Link
-            href="/market"
-            className="px-6 py-3 bg-green-500 text-white font-bold uppercase text-sm tracking-widest rounded hover:bg-green-600 transition-all"
-          >
-            ← Back to Market
-          </Link>
           <Link
             href="/"
             className="px-6 py-3 bg-zinc-200 dark:bg-zinc-800 text-black dark:text-white font-bold uppercase text-sm tracking-widest rounded hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-all"
@@ -77,7 +71,7 @@ export default function NotFound() {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="text-[10px] text-zinc-400 pt-4 border-t border-zinc-200 dark:border-zinc-800"
         >
-          path402.com — $402 Protocol Payment Vending Machine
+          path402.com — research archive
         </motion.p>
       </motion.div>
     </div>

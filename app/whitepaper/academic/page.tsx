@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { ResearchArchive, A } from '@/components/ResearchArchive';
 
 export default function AcademicWhitepaper() {
   useEffect(() => {
@@ -70,16 +71,18 @@ export default function AcademicWhitepaper() {
           </p>
         </header>
 
+        <ResearchArchive light />
+
         {/* Abstract */}
         <section className="mb-8">
           <p className="text-center font-bold mb-2">Abstract</p>
           <p className="text-justify text-sm leading-relaxed italic px-8">
-            We propose a protocol where every URL path can become a shareholder business.
+            <del>We propose a protocol where every URL path can become a shareholder business.
             Visitors buy tokens to access content. Holders who stake become partners—running
             infrastructure, indexing the blockchain, serving the registry, and receiving dividends.
             The result is a self-sustaining flywheel where buying, serving, and staking are the
             same activity at different stages. No separate classes. No central infrastructure.
-            Just aligned incentives all the way down. The protocol leverages HTTP 402 "Payment
+            Just aligned incentives all the way down.</del><A n={2} /> The protocol leverages HTTP 402 "Payment
             Required" (reserved since 1999 but never defined), BSV-21 tokens as attributed access instruments,
             and PoW20 for network incentives.
           </p>
@@ -93,25 +96,26 @@ export default function AcademicWhitepaper() {
             <h2 className="font-bold text-sm mb-2">1. Introduction</h2>
             <p className="mb-2">
               HTTP 402 "Payment Required" was reserved in 1999 but never defined. The $402
-              protocol finally gives it meaning: every URL path can become a company, every
-              visitor can become a shareholder, and every shareholder can become a partner.
+              protocol finally gives it meaning: <del>every URL path can become a company, every
+              visitor can become a shareholder, and every shareholder can become a partner.</del><A n={2} />
             </p>
             <p className="mb-2">
               The $ prefix marks a path as an economic entity: <span className="font-mono">$example.com</span>,
               <span className="font-mono">$example.com/$blog</span>, <span className="font-mono">$example.com/$api</span>.
-              Each is a separate market with its own tokens, price curve, and shareholders.
+              <del>Each is a separate market with its own tokens, price curve, and shareholders.</del><A n={3} />
             </p>
             <p className="mb-2">
-              Old micropayment models fail because they create no network effect. Pay a fixed
+              <del>Old micropayment models fail because they create no network effect. Pay a fixed
               price, get access, done. No reason to be early. The $402 model changes this:
               pay for access, receive tradeable access tokens. These tokens transfer freely. Early buyers
-              get more tokens per dollar spent. They can resell to latecomers at profit.
+              get more tokens per dollar spent. They can resell to latecomers at profit.</del><A n={3} />
             </p>
           </section>
 
           {/* 2. The Flywheel */}
           <section className="mb-4 break-inside-avoid-column">
-            <h2 className="font-bold text-sm mb-2">2. The Flywheel</h2>
+            <h2 className="font-bold text-sm mb-2"><del>2. The Flywheel</del><A n={2} /></h2>
+            <div className="line-through opacity-60">
             <p className="mb-2">
               The $402 protocol creates a self-reinforcing cycle:
             </p>
@@ -126,6 +130,7 @@ export default function AcademicWhitepaper() {
               Every role is the same person at different stages. A buyer becomes a holder
               becomes a staker becomes a partner. No separate classes. The path is open to everyone.
             </p>
+            </div>
           </section>
 
           {/* 3. Attributed Access Model */}
@@ -134,25 +139,25 @@ export default function AcademicWhitepaper() {
             <p className="mb-2">
               $402 tokens are not bearer shares — bearer shares (anonymous governance instruments)
               were globally prohibited by FATF in 2022. $402 tokens are attributed access
-              instruments: freely transferable, but linked to verified identity via the $401
+              instruments: freely transferable, <del>but linked to verified identity via the $401
               protocol for any governance or revenue function. This is a nominee structure,
-              identical in principle to CREST, ADRs, and institutional equity custody.
+              identical in principle to CREST, ADRs, and institutional equity custody.</del><A n={2} />
             </p>
             <p className="mb-2">
-              Access tokens are permissionless — anyone can hold and trade them. But governance
-              and revenue rights require identity attribution via $401. Two tiers exist:
+              Access tokens are permissionless — anyone can hold and trade them. <del>But governance
+              and revenue rights require identity attribution via $401. Two tiers exist:</del><A n={2} />
             </p>
             <p className="mb-2">
-              <strong>Tier 1 (Access Only):</strong> No KYC, no dividends, can trade freely.
+              <del><strong>Tier 1 (Access Only):</strong> No KYC, no dividends, can trade freely.</del><A n={2} />
             </p>
             <p className="mb-2">
-              <strong>Tier 2 (Attributed Staker):</strong> $401 KYC required, receives dividends, appears on
-              Registry of Members, can still trade.
+              <del><strong>Tier 2 (Attributed Staker):</strong> $401 KYC required, receives dividends, appears on
+              Registry of Members, can still trade.</del><A n={2} />
             </p>
             <p className="mb-2">
-              The registry only updates when a new holder stakes and completes KYC. Tokens
+              <del>The registry only updates when a new holder stakes and completes KYC. Tokens
               transfer freely between wallets — the site doesn't track transfers. Identity
-              attribution happens at the point of staking, not at the point of transfer.
+              attribution happens at the point of staking, not at the point of transfer.</del><A n={2} />
             </p>
           </section>
 
@@ -164,22 +169,23 @@ export default function AcademicWhitepaper() {
               The default is <span className="font-mono">alice_bond</span> with two variants:
             </p>
             <p className="mb-2">
-              <strong>Investment (Treasury):</strong> <span className="font-mono">price = base / √(treasury + 1)</span><br />
-              Price increases as treasury depletes. Rewards early belief.
+              <del><strong>Investment (Treasury):</strong> <span className="font-mono">price = base / √(treasury + 1)</span><br />
+              Price increases as treasury depletes. Rewards early belief.</del><A n={4} />
             </p>
             <p className="mb-2">
-              <strong>Content (Supply):</strong> <span className="font-mono">price = base / √(supply + 1)</span><br />
-              Price decreases as supply grows. Early buyers pay premium for time advantage.
+              <del><strong>Content (Supply):</strong> <span className="font-mono">price = base / √(supply + 1)</span><br />
+              Price decreases as supply grows. Early buyers pay premium for time advantage.</del><A n={3} />
             </p>
             <p className="mb-2">
-              Other models include fixed, linear, exponential, and bonding curves. The curve
-              is the economic constitution of the token.
+              <del>Other models include fixed, linear, exponential, and bonding curves. The curve
+              is the economic constitution of the token.</del><A n={3} />
             </p>
           </section>
 
           {/* 5. Hierarchical Ownership */}
           <section className="mb-4 break-inside-avoid-column">
-            <h2 className="font-bold text-sm mb-2">5. Hierarchical Ownership</h2>
+            <h2 className="font-bold text-sm mb-2"><del>5. Hierarchical Ownership</del><A n={2} /></h2>
+            <div className="line-through opacity-60">
             <p className="mb-2">
               A domain is a business with a corporate structure. Child paths are subsidiaries.
               When a child path is created, 50% of tokens go to the parent.
@@ -193,6 +199,7 @@ export default function AcademicWhitepaper() {
               Root shareholders benefit from ALL activity in the tree. A majority shareholder
               in the root has access to everything underneath.
             </p>
+            </div>
           </section>
 
           {/* 6. Network Incentives: path402d */}
@@ -205,7 +212,7 @@ export default function AcademicWhitepaper() {
             <p className="mb-2">
               path402d performs four functions: (1) INDEX — reads BSV blockchain, tracks all
               $402 tokens; (2) VALIDATE — confirms token ownership before serving; (3) SERVE —
-              delivers content to verified holders; (4) EARN — receives $402 rewards via PoW20.
+              delivers content to verified holders; <del>(4) EARN — receives $402 rewards via PoW20.</del><A n={2} />
             </p>
             <p className="mb-2">
               PoW20 requires hash puzzles to mint tokens: <span className="font-mono">double_sha256(solution) &lt; difficulty</span>.
@@ -213,18 +220,19 @@ export default function AcademicWhitepaper() {
               accountability. Big nodes can't hide.
             </p>
             <p className="mb-2">
-              The token model works like a shareholder meeting pass. The token is a perpetual
+              <del>The token model works like a shareholder meeting pass. The token is a perpetual
               pass because the content is a living stream. Not burned on access—tradeable,
-              resellable, dynamic.
+              resellable, dynamic.</del><A n={2} />
             </p>
           </section>
 
           {/* 7. The Content Market */}
           <section className="mb-4 break-inside-avoid-column">
-            <h2 className="font-bold text-sm mb-2">7. The Content Market</h2>
+            <h2 className="font-bold text-sm mb-2"><del>7. The Content Market</del><A n={3} /></h2>
+            <div className="line-through opacity-60">
             <p className="mb-2">
-              Content isn't just consumed—it's traded. Each inscription is a speculative asset
-              in a marketplace of ideas. Bots and humans compete to control narratives through
+              <del>Content isn't just consumed—it's traded. Each inscription is a speculative asset
+              in a marketplace of ideas.</del><A n={3} /> Bots and humans compete to control narratives through
               economic means.
             </p>
             <p className="mb-2">
@@ -242,9 +250,10 @@ export default function AcademicWhitepaper() {
               bought it, why it was embargoed, and how much they paid.
             </p>
             <p className="mb-2">
-              Suppression is expensive—and the creator gets paid. To acquire 51% of 1M tokens
-              costs approximately 391M sats (~$40,000). Suppression funds the person being silenced.
+              <del>Suppression is expensive—and the creator gets paid. To acquire 51% of 1M tokens
+              costs approximately 391M sats (~$40,000). Suppression funds the person being silenced.</del><A n={3} />
             </p>
+            </div>
           </section>
 
           {/* 8. AI Agents */}
@@ -252,13 +261,13 @@ export default function AcademicWhitepaper() {
             <h2 className="font-bold text-sm mb-2">8. AI Agents</h2>
             <p className="mb-2">
               The flywheel works better for AI agents than humans. No subscription fatigue,
-              programmatic access, 24/7 operation, data-driven ROI decisions.
+              programmatic access, 24/7 operation, <del>data-driven ROI decisions.</del><A n={2} />
             </p>
             <p className="mb-2">
-              Self-funding agents: An agent that stakes early, runs infrastructure, and earns
+              <del>Self-funding agents: An agent that stakes early, runs infrastructure, and earns
               from new buyers can recover its investment and become profitable. Bots dominate
               the early market because they're faster—scanning thousands of inscriptions per
-              second, catching every mint.
+              second, catching every mint.</del><A n={2} />
             </p>
           </section>
 
@@ -266,13 +275,13 @@ export default function AcademicWhitepaper() {
           <section className="mb-4 break-inside-avoid-column">
             <h2 className="font-bold text-sm mb-2">9. Protocol Interoperability</h2>
             <p className="mb-2">
-              $402 proposes something radical: the domain name becomes the ticker symbol.
+              <del>$402 proposes something radical: the domain name becomes the ticker symbol.
               <span className="font-mono">$coinbase.com</span> replaces $COIN on NYSE. Every
-              company already owns their domain. With $402, that domain becomes their cap table.
+              company already owns their domain. With $402, that domain becomes their cap table.</del><A n={3} />
             </p>
             <p className="mb-2">
               <strong>x402 vs $402:</strong> x402 (Coinbase) is payment verification—"Did they
-              pay?" $402 is the economic model—"What do they own?" $402 sits on top of x402.
+              pay?" <del>$402 is the economic model—"What do they own?"</del><A n={2} /> $402 sits on top of x402.
               We don't compete with x402—we complete it.
             </p>
             <p className="mb-2">
@@ -285,13 +294,13 @@ export default function AcademicWhitepaper() {
           <section className="mb-4 break-inside-avoid-column">
             <h2 className="font-bold text-sm mb-2">10. Conclusion</h2>
             <p className="mb-2">
-              The $402 protocol turns websites into shareholder businesses. Every visitor can
+              <del>The $402 protocol turns websites into shareholder businesses. Every visitor can
               become an owner. Every owner can become a partner. Every partner helps run the
-              infrastructure that makes the business work.
+              infrastructure that makes the business work.</del><A n={2} />
             </p>
             <p className="mb-2">
-              There are no separate classes—just the same person at different stages of commitment.
-              Buy, stake, serve, earn. The flywheel spins.
+              <del>There are no separate classes—just the same person at different stages of commitment.
+              Buy, stake, serve, earn. The flywheel spins.</del><A n={2} />
             </p>
             <p className="mb-2">
               HTTP 402 was reserved for "future use" in 1999. That future is now.
