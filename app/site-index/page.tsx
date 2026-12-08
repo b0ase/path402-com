@@ -75,7 +75,6 @@ const PAGE_CATEGORIES: PageCategory[] = [
       { path: '/api/x402/verify', title: 'Verify API', description: 'POST - Verify $402 proof' },
       { path: '/api/domain/verify', title: 'Domain Verify', description: 'POST - Verify domain ownership' },
       { path: '/api/stake', title: 'Stake API', description: 'POST - Stake tokens' },
-      { path: '/api/dividends/pending', title: 'Dividends API', description: 'GET - Pending dividends' },
     ],
   },
 ];

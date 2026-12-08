@@ -334,7 +334,7 @@ function PostMintView({ identity, strands, strength }: {
               {isKycVerified ? (
                 <span className="text-emerald-600 dark:text-emerald-400">✓ Verified — Sovereign Lv.4 (+10pts)</span>
               ) : (
-                <span>Complete identity verification via Veriff to unlock high-value purchases and dividend claims</span>
+                <span>Complete identity verification via Veriff to unlock high-value purchases</span>
               )}
             </p>
           </div>

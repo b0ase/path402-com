@@ -1020,7 +1020,7 @@ function TokenModel() {
               {[
                 ['Earned', 'By running a node and serving the network'],
                 ['Standard', 'BSV-21 via POW20 mining (BRC-116)'],
-                ['Utility', 'Protocol fees, staking, governance'],
+                ['Utility', 'Protocol fees, governance'],
                 ['Distribution', 'Fair \u2014 operators earn, not speculators'],
               ].map(([label, desc]) => (
                 <div key={label} className="flex gap-4">
@@ -1117,7 +1117,7 @@ function Roadmap() {
     { phase: '2', title: 'P2P Content Network', status: 'complete', desc: 'libp2p gossip, content storage, NOISE encrypted transport' },
     { phase: '3', title: 'POW20 Token Mining', status: 'active', desc: 'Earn $402 by running nodes and serving content to peers' },
     { phase: '4', title: 'Agentic Content Generation', status: 'upcoming', desc: 'AI-generated content on demand, funded by token speculation' },
-    { phase: '5', title: 'Content Flywheel', status: 'upcoming', desc: 'Revenue recycling, auto-funded production, speculative consensus' },
+    { phase: '5', title: 'Content Flywheel', status: 'upcoming', desc: 'Auto-funded production, speculative consensus' },
   ];
 
   return (
@@ -1183,7 +1183,6 @@ function Ecosystem() {
     { href: 'https://www.npmjs.com/package/path402', title: 'path402', desc: 'MCP server + daemon + CLI in one package', tag: 'npm', external: true },
     { href: 'https://github.com/b0ase/path402', title: 'GitHub', desc: 'Source code, issues, and contributions', tag: 'github', external: true },
     { href: '/token', title: 'POW20 Token', desc: 'Earn $402 tokens by running the network', tag: 'token', external: false },
-    { href: '/protocol', title: 'Protocol Economics', desc: 'Staking, serving revenue, hierarchical ownership', tag: 'advanced', external: false },
     { href: '/docs', title: 'Documentation', desc: 'Protocol spec, API reference, guides', tag: 'docs', external: false },
     { href: 'https://fnews.online', title: 'F.NEWS', desc: 'The adversarial satire factory \u2014 $402 in action', tag: 'demo', external: true },
     { href: 'https://www.npg-x.com', title: 'NPGX', desc: 'AI influencer network \u2014 26 autonomous content creators on phones', tag: 'network', external: true },
@@ -1288,7 +1287,7 @@ function FinalCTA() {
 function DashboardPanel() {
   const { wallet } = useWallet();
   const [identitySymbol, setIdentitySymbol] = useState<string | null>(null);
-  const [holding, setHolding] = useState<{ balance: number; stakedBalance: number; pendingDividends: number } | null>(null);
+  const [holding, setHolding] = useState<{ balance: number } | null>(null);
   const [libraryCount, setLibraryCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
@@ -1368,14 +1367,12 @@ function DashboardPanel() {
       {/* Metrics */}
       <section className="mb-8">
         <div className="section-label">Live Metrics</div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-0 border border-zinc-200 dark:border-zinc-800">
+        <div className="grid grid-cols-2 gap-0 border border-zinc-200 dark:border-zinc-800">
           {[
             { label: '$402', value: formatNumber(holding?.balance), color: '' },
-            { label: 'Staked', value: formatNumber(holding?.stakedBalance), color: 'text-purple-600 dark:text-purple-400' },
-            { label: 'Revenue', value: formatNumber(holding?.pendingDividends), color: 'text-green-600 dark:text-green-400' },
             { label: 'Library', value: String(libraryCount), color: '' },
           ].map((m, i) => (
-            <div key={m.label} className={`p-6 ${i < 3 ? 'border-r border-zinc-200 dark:border-zinc-800' : ''}`}>
+            <div key={m.label} className={`p-6 ${i < 1 ? 'border-r border-zinc-200 dark:border-zinc-800' : ''}`}>
               <div className="text-[9px] text-zinc-500 font-mono uppercase tracking-[0.2em] mb-2">{m.label}</div>
               {loading ? (
                 <div className="text-sm text-zinc-400 font-mono animate-pulse">...</div>
