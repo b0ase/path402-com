@@ -24,7 +24,7 @@ const PAGES: { path: string; load: () => Promise<{ default: () => unknown }>; to
   { path: '/exec-summary', load: () => import('@/app/exec-summary/page') },
   { path: '/token', load: () => import('@/app/token/page'), today: ['they remain valid.', 'Nodes that index and serve content earn $402 mining rewards.', 'Earn $402 Tokens', 'Tokens are now minted through', '100% mined, 0% pre-mine'], says: "The sale mentioned here ended in February 2026. This page isn't an offer of any token." },
   { path: '/$402', load: () => import('@/app/$402/page'), today: ['where nodes earn tokens by performing useful work', 'Receive $402 tokens', '0% pre-mine. 100% mined via Proof of Indexing.', 'Earn $402 for every block you index correctly.'], says: 'More lines about earning $402 and about how it was distributed' },
-  { path: '/401', load: () => import('@/app/401/page'), says: 'Two things described on this page were designed but never built' },
+  { path: '/401', load: () => import('@/app/401/page'), says: "The encrypted ID is kept in our own database, and the system is designed to write only its fingerprint to the blockchain. New identities aren't being written to the blockchain at the moment." },
   { path: '/402', load: () => import('@/app/402/page') },
   { path: '/403', load: () => import('@/app/403/page'), says: 'The $403 access rules described on this page were designed but never built. The page describes the idea, not a working service.' },
   { path: '/docs/domain-verification', load: () => import('@/app/docs/domain-verification/page') },
