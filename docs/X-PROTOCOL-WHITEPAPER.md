@@ -1,3 +1,10 @@
+---
+amendments:
+  - "This is archived research from February 2026. It describes ideas, and some were never built. It isn't an offer or advice about any token."
+  - "Lines about sharing revenue with site owners, earning tokens, token prices and demand, trading and resale, and freezing have been struck through. Please don't rely on them. Neither path402 nor b0ase.com pays dividends."
+  - "The version of 12 February 2026 is on the blockchain and can't be changed. It doesn't include these corrections, and this corrected page isn't on the blockchain."
+---
+
 # The X Protocol: Identity, Payment, and Conditions via DNS
 
 **x401 / x402 / x403 — Three Subdomains for Any Website on Earth**
@@ -58,7 +65,7 @@ x401.example.com → CNAME → path401.com
 - Know who your users are, cryptographically
 - No identity database to maintain — proofs live on-chain
 - Users bring their own identity (self-sovereign)
-- Revenue share on strand mints originating from your domain
+- ~~Revenue share on strand mints originating from your domain~~ [[A2]](#A2)
 
 **What the user gets:**
 - One identity across every x401-enabled site
@@ -82,12 +89,12 @@ x402.example.com → CNAME → path402.com
 - Monetise any page, any asset, any API endpoint
 - No payment processor integration — settlement via BSV (cheapest), or routed from ETH/SOL/Base
 - Automatic revenue splits configured via x403 conditions
-- Real-time earnings dashboard
+- ~~Real-time earnings dashboard~~ [[A2]](#A2)
 
 **What the user gets:**
 - Pay once, access everywhere (token-based, not session-based)
-- Tokens are tradeable — sell access you no longer need
-- Cross-site purchasing power (tokens work on any x402-enabled site)
+- ~~Tokens are tradeable — sell access you no longer need~~ [[A2]](#A2)
+- ~~Cross-site purchasing power (tokens work on any x402-enabled site)~~ [[A2]](#A2)
 
 ### x403 — Conditions
 
@@ -183,12 +190,14 @@ Other sites and AI agents discover X Protocol support via:
 
 | Action | Cost | Who Pays | Who Earns |
 |--------|------|----------|-----------|
-| Mint identity strand | 1 penny | User | Site owner (referral) + Protocol |
-| Access paywalled content | Variable (1 sat minimum) | User | Creator + Site owner + Protocol |
+| ~~Mint identity strand~~ | ~~1 penny~~ | ~~User~~ | ~~Site owner (referral) + Protocol~~ [[A2]](#A2) |
+| ~~Access paywalled content~~ | ~~Variable (1 sat minimum)~~ | ~~User~~ | ~~Creator + Site owner + Protocol~~ [[A2]](#A2) |
 | Evaluate condition | Free | Nobody | Funded by payment layer |
-| Run indexer node | Infrastructure costs | Node operator | $401/$402 PoW rewards |
+| ~~Run indexer node~~ | ~~Infrastructure costs~~ | ~~Node operator~~ | ~~$401/$402 PoW rewards~~ [[A2]](#A2) |
 
 ### Revenue Flow
+
+The site owner's share and the indexer rewards in this drawing are struck out too: ~~20% → example.com (domain owner referral)~~ [[A2]](#A2), ~~indexer rewards~~ [[A2]](#A2)
 
 ```
 User pays 1 penny for content on example.com
@@ -206,8 +215,8 @@ Splits are configurable per domain via x403 conditions. The protocol take is tra
 2. Users mint identity strands → each strand strengthens the network
 3. Content gets paywalled → revenue flows to creators
 4. Revenue attracts more creators → more content gets paywalled
-5. More paywalled content → more users need x402 tokens
-6. More token demand → higher token price → more miners index
+5. ~~More paywalled content → more users need x402 tokens~~ [[A2]](#A2)
+6. ~~More token demand → higher token price → more miners index~~ [[A2]](#A2)
 7. More indexers → faster verification → better UX
 8. Better UX → more site owners add DNS records
 
@@ -298,7 +307,7 @@ OAuth proves you control an account on someone else's server. X Protocol (x401) 
 
 ### vs. Stripe / PayPal
 
-Stripe processes payments and takes 2.9% + 30 cents. X Protocol (x402) processes micropayments from 1 satoshi with fees under 0.01 cent. Stripe can freeze your account; x402 tokens are bearer instruments — nobody can freeze them.
+Stripe processes payments and takes 2.9% + 30 cents. X Protocol (x402) processes micropayments from 1 satoshi with fees under 0.01 cent. ~~Stripe can freeze your account; x402 tokens are bearer instruments — nobody can freeze them.~~ [[A2]](#A2)
 
 ### vs. Smart Contracts (Ethereum)
 
@@ -346,23 +355,23 @@ Each protocol layer is served by a specialised overlay network of indexers:
 - Index identity inscriptions on BSV
 - Serve verification queries ("is @alice verified?")
 - Track key rotations and revocations
-- Earn $401 tokens via Proof of Work
+- ~~Earn $401 tokens via Proof of Work~~ [[A2]](#A2)
 
 ### $402 Overlay — Payment Indexers
 
 - Index token transfers and content access records
 - Serve content to paying users
-- Track market listings and prices
-- Earn $402 tokens via Proof of Work (PoW20 HTM)
+- ~~Track market listings and prices~~ [[A2]](#A2)
+- ~~Earn $402 tokens via Proof of Work (PoW20 HTM)~~ [[A2]](#A2)
 
 ### $403 Overlay — Conditions Evaluators
 
 - Evaluate condition rules against on-chain state
 - Cache evaluation results for fast lookups
 - Track condition updates and versioning
-- Earn $403 tokens via Proof of Work
+- ~~Earn $403 tokens via Proof of Work~~ [[A2]](#A2)
 
-**A single node can participate in all three overlays**, earning tokens from each based on the work it performs. This is the hybrid mining model: one binary, three reward streams, specialised work modules.
+**A single node can participate in all three overlays**~~, earning tokens from each based on the work it performs. This is the hybrid mining model: one binary, three reward streams, specialised work modules.~~ [[A2]](#A2)
 
 ---
 
@@ -400,11 +409,11 @@ Each protocol layer is served by a specialised overlay network of indexers:
 
 | Token | Purpose | Supply | Mining |
 |-------|---------|--------|--------|
-| $401 | Identity indexing rewards | TBD | PoW (identity work) |
-| $402 | Payment indexing rewards | 21,000,000 | PoW20 HTM (deployed) |
-| $403 | Conditions evaluation rewards | TBD | PoW (conditions work) |
+| $401 | ~~Identity indexing rewards~~ [[A2]](#A2) | TBD | PoW (identity work) |
+| $402 | ~~Payment indexing rewards~~ [[A2]](#A2) | 21,000,000 | PoW20 HTM (deployed) |
+| $403 | ~~Conditions evaluation rewards~~ [[A2]](#A2) | TBD | PoW (conditions work) |
 
-All three tokens are earned through useful work, not purchased. The work is indexing, serving, and verifying — the actual infrastructure that makes the protocol function.
+~~All three tokens are earned through useful work, not purchased. The work is indexing, serving, and verifying — the actual infrastructure that makes the protocol function.~~ [[A1]](#A1)
 
 ---
 
@@ -440,6 +449,6 @@ The DNS record is the activation energy. The flywheel does the rest.
 
 ---
 
-*This document is inscribed on-chain. Every revision is a new inscription. The version history is permanent.*
+*~~This document is inscribed on-chain. Every revision is a new inscription. The version history is permanent.~~ [[A3]](#A3)*
 
 *Open BSV License v4. February 2026.*
