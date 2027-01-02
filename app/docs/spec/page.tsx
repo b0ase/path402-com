@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ResearchArchive, Struck } from "@/components/ResearchArchive";
 
 const LATER = [
-  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. The lines about indexers earning a fee have been struck through with this amendment.",
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. Lines about indexers earning a fee, and about a ticket's price rising as it gets popular, have been struck through with this amendment.",
 ];
 
 const fadeIn = {
@@ -314,18 +314,18 @@ Multicast: Same rate, split`}
                         <h3 className="text-sm font-bold uppercase tracking-widest mb-4 text-center">Trust Accumulation</h3>
                         <div className="flex flex-wrap gap-4 items-center justify-between text-center max-w-2xl mx-auto">
                             <div className="p-4 bg-white dark:bg-black border border-zinc-100 dark:border-zinc-800 flex-1 min-w-[120px]">
-                                <div className="text-xs text-zinc-400 mb-1">0 Stamps</div>
-                                <div className="font-bold">Base Price</div>
+                                <div className="text-xs text-zinc-400 mb-1"><Struck n={5}>0 Stamps</Struck></div>
+                                <div className="font-bold"><Struck n={5}>Base Price</Struck></div>
                             </div>
                             <div className="hidden sm:block text-zinc-300">→</div>
                             <div className="p-4 bg-white dark:bg-black border border-zinc-100 dark:border-zinc-800 flex-1 min-w-[120px]">
-                                <div className="text-xs text-zinc-400 mb-1">100 Stamps</div>
-                                <div className="font-bold text-emerald-600">+30% Trust</div>
+                                <div className="text-xs text-zinc-400 mb-1"><Struck n={5}>100 Stamps</Struck></div>
+                                <div className="font-bold text-emerald-600"><Struck n={5}>+30% Trust</Struck></div>
                             </div>
                             <div className="hidden sm:block text-zinc-300">→</div>
                             <div className="p-4 bg-white dark:bg-black border border-zinc-100 dark:border-zinc-800 flex-1 min-w-[120px]">
-                                <div className="text-xs text-zinc-400 mb-1">1000 Stamps</div>
-                                <div className="font-bold text-emerald-500">+100% Viral Hit</div>
+                                <div className="text-xs text-zinc-400 mb-1"><Struck n={5}>1000 Stamps</Struck></div>
+                                <div className="font-bold text-emerald-500"><Struck n={5}>+100% Viral Hit</Struck></div>
                             </div>
                         </div>
                         <p className="mt-6 text-xs text-zinc-500 uppercase tracking-widest text-center">

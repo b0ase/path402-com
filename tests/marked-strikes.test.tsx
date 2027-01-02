@@ -17,16 +17,16 @@ function standing(html: string) {
 
 // `today`: lines struck for the first time by this change, and the words of the amendment that owns up to it.
 const PAGES: { path: string; load: () => Promise<{ default: () => unknown }>; today?: string[]; says?: string }[] = [
-  { path: '/docs/spec', load: () => import('@/app/docs/spec/page'), today: ['Creators keep 95%. Indexers earn 5% fee'], says: 'indexers earning a fee' },
+  { path: '/docs/spec', load: () => import('@/app/docs/spec/page'), today: ['Creators keep 95%. Indexers earn 5% fee', 'Base Price', '+30% Trust', '+100% Viral Hit'], says: "Lines about indexers earning a fee, and about a ticket's price rising as it gets popular, have been struck through with this amendment." },
   { path: '/whitepaper', load: () => import('@/app/whitepaper/page'), today: ['The $402 protocol token is earned through Proof-of-Work mining', 'This would subsidize the network through PoW mining.', '4. EARNS → Receives $402 rewards', '1. To earn $402 rewards, nodes must mine'], says: 'Lines about earning $402 and about a token that would pay for the network' },
   { path: '/whitepaper/academic', load: () => import('@/app/whitepaper/academic/page'), today: ['$402 tokens are not bearer shares', 'anyone can hold and trade them.', "This isn't just to reward work"], says: 'Lines about bearer shares, trading and transferring tokens, and rewards for work' },
   { path: '/protocol', load: () => import('@/app/protocol/page') },
   { path: '/exec-summary', load: () => import('@/app/exec-summary/page') },
   { path: '/token', load: () => import('@/app/token/page'), today: ['they remain valid.', 'Nodes that index and serve content earn $402 mining rewards.', 'Earn $402 Tokens', 'Tokens are now minted through', '100% mined, 0% pre-mine'], says: "The sale mentioned here ended in February 2026. This page isn't an offer of any token." },
   { path: '/$402', load: () => import('@/app/$402/page'), today: ['where nodes earn tokens by performing useful work', 'Receive $402 tokens', '0% pre-mine. 100% mined via Proof of Indexing.', 'Earn $402 for every block you index correctly.'], says: 'More lines about earning $402 and about how it was distributed' },
-  { path: '/401', load: () => import('@/app/401/page') },
+  { path: '/401', load: () => import('@/app/401/page'), says: 'Two things described on this page were designed but never built' },
   { path: '/402', load: () => import('@/app/402/page') },
-  { path: '/403', load: () => import('@/app/403/page') },
+  { path: '/403', load: () => import('@/app/403/page'), says: 'The $403 access rules described on this page were designed but never built. The page describes the idea, not a working service.' },
   { path: '/docs/domain-verification', load: () => import('@/app/docs/domain-verification/page') },
 ];
 
@@ -64,6 +64,15 @@ it('/x-protocol: the same corrected paper as b0ase.com and path401.com, numbered
   expect(words(box)).toContain('Some lines on this page were struck through on 8 December 2026.');
   expect(rest.match(/Struck out: <\/span><del/g)!.length).toBe(rest.match(/<del/g)!.length); expect(rest.match(/<del/g)!.length).toBe(content.match(/~~/g)!.length / 2 + 3);
   expect(rest).not.toContain('~~'); expect(rest).not.toMatch(/\(#A\d\)/);
+  // The five lines struck on 8 December keep their old marks too, so that Amendments 2, 3 and 4 stay true of this page.
+  const marks = (line: string) => [...rest.slice(rest.indexOf(line)).split(/<\/li>/)[0].matchAll(/\[A(\d)\]/g)].map((m) => Number(m[1]));
+  expect(['Revenue share on strand mints', 'Tokens are tradeable', 'Cross-site purchasing power', 'More paywalled content → more users', 'More token demand'].map(marks)).toEqual([[2, 6], [3, 6], [3, 6], [4, 6], [4, 6]]);
   for (const [, n] of rest.matchAll(/href="#amendment-(\d)"/g)) expect(box).toContain(`id="amendment-${n}"`);
   expect(standing(rest)).not.toMatch(/token price|token demand|tradeable|freeze|revenue share|cannot be edited|earn \$40|earning|reward stream|PoW rewards|(indexing|evaluation) rewards|Creator \+ Site owner/i);
+});
+
+it('the card AI tools read promises no earnings, and the home page says it was reworded', async () => {
+  const card = readFileSync('public/.well-known/mcp/server-card.json', 'utf8');
+  expect(card).not.toMatch(/earn|revenue|\bROI\b|P&L|breakeven|profit/i); expect(JSON.parse(card).tools).toHaveLength(16);
+  expect(words(renderToStaticMarkup(createElement((await import('@/app/page')).default)))).toContain("A file on this site that AI tools read said people could earn revenue. It's been reworded.");
 });

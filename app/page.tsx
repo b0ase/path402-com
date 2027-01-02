@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Amendment } from '@/components/ResearchArchive';
 
 // PATH402 was retired on 8 Dec 2026. The home page says so plainly and points at the research archive.
 // Wording rule: $402 is described only as a mined PoW20 BSV-21 token that carries no rights. Nothing about its value,
@@ -31,6 +32,8 @@ export default function Home() {
         <p className="text-base md:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed mb-12">
           It was retired on 8 December 2026 and is kept as a research archive. Nothing on this site is offered or sold.
         </p>
+
+        <Amendment n={1}>A file on this site that AI tools read said people could earn revenue. It&apos;s been reworded.</Amendment>
 
         <section className="mb-12">
           <div className="section-label">$402</div>

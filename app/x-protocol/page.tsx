@@ -23,6 +23,17 @@ export const metadata: Metadata = {
 
 const MARKED = "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them.";
 
+/** The five lines this site struck on 8 December 2026. They keep the marks they had, so that Amendments 2, 3 and 4 stay true of this page. */
+const FIRST_STRUCK: [string, number][] = [
+  ['Revenue share on strand mints originating from your domain', 2],
+  ['Tokens are tradeable — sell access you no longer need', 3],
+  ['Cross-site purchasing power (tokens work on any x402-enabled site)', 3],
+  ['More paywalled content → more users need x402 tokens', 4],
+  ['More token demand → higher token price → more miners index', 4],
+];
+
+const mark = (n: number) => `<sup><a href="#amendment-${n}">[A${n}]</a></sup>`;
+
 /**
  * The paper, corrected in plain sight: the strikes and the three amendments are in the file itself, which is the same as b0ase.com's and path401.com's. Here its
  * [A1] to [A3] follow this site's own four, as [A5] to [A7]. ⚠ The version on the chain is that of 12 February 2026 (its SHA-256 is below). Take the marks and our
@@ -31,9 +42,10 @@ const MARKED = "Some lines on this page were struck through on 8 December 2026. 
 function getWhitepaper() {
   const { content, data } = matter(readFileSync(resolve(process.cwd(), 'docs/X-PROTOCOL-WHITEPAPER.md'), 'utf-8'));
   const first = AMENDMENTS.length;
-  const numbered = content.replace(/ \[\[A(\d)\]\]\(#A\1\)/g, (_, n) => `<sup><a href="#amendment-${first + Number(n)}">[A${first + Number(n)}]</a></sup>`);
+  const numbered = content.replace(/ \[\[A(\d)\]\]\(#A\1\)/g, (_, n) => mark(first + Number(n)));
+  const withOld = FIRST_STRUCK.reduce((text, [line, n]) => text.replace(`~~${line}~~`, `~~${line}~~${mark(n)}`), numbered);
   // "Struck out" in words too, as in components/ResearchArchive: a screen reader doesn't announce a line through text.
-  const html = (marked.parse(numbered) as string).replaceAll('<del>', '<span class="sr-only">Struck out: </span><del>');
+  const html = (marked.parse(withOld) as string).replaceAll('<del>', '<span class="sr-only">Struck out: </span><del>');
   return { html, amendments: data.amendments as string[] };
 }
 

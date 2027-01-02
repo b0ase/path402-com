@@ -6,6 +6,7 @@ import { ResearchArchive, Struck } from '@/components/ResearchArchive';
 
 const LATER = [
   "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them.",
+  "The $403 access rules described on this page were designed but never built. The page describes the idea, not a working service.",
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;

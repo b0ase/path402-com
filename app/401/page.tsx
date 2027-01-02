@@ -6,6 +6,7 @@ import { ResearchArchive, Struck } from '@/components/ResearchArchive';
 
 const LATER = [
   "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them.",
+  "Two things described on this page were designed but never built: writing the encrypted ID itself to the blockchain (only its fingerprint was written), and network nodes trusting each other by their $401 identity. Those parts describe the idea, not a working service.",
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;

@@ -18,6 +18,8 @@ export const AMENDMENTS = [
   '$402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].',
 ] as const;
 
+const amendedDay = () => new Date(`${AMENDED_ON}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
 /**
  * `light` keeps the box light in dark mode, for pages that are always white (e.g. the academic paper).
  * `extra`: this page's own later amendments, from number 5, dated lib/amended-on.ts.
@@ -26,7 +28,7 @@ export function ResearchArchive({ className = '', light = false, extra = [] }: {
   const box = light ? 'border-zinc-900 bg-zinc-50' : 'border-zinc-900 dark:border-zinc-200 bg-zinc-50 dark:bg-zinc-950';
   const lead = light ? 'text-zinc-900' : 'text-zinc-900 dark:text-zinc-100';
   const list = light ? 'text-zinc-700' : 'text-zinc-700 dark:text-zinc-300';
-  const day = new Date(`${AMENDED_ON}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const day = amendedDay();
   return (
     <aside
       aria-label="Research archive"
@@ -74,5 +76,14 @@ export function Struck({ n, block = false, children }: { n: number | readonly nu
       <del className={block ? 'block opacity-60' : undefined}>{children}</del>
       {[n].flat().map((x) => <A key={x} n={x} />)}
     </>
+  );
+}
+
+/** One dated amendment in its own box, for a page with nothing struck (the home page). */
+export function Amendment({ n, children }: { n: number; children: ReactNode }) {
+  return (
+    <aside aria-label="Amendments" className="border-2 border-zinc-900 dark:border-zinc-200 bg-zinc-50 dark:bg-zinc-950 p-5 mb-12 text-sm text-zinc-700 dark:text-zinc-300">
+      <strong>Amendment {n}, {amendedDay()}:</strong> {children}
+    </aside>
   );
 }
