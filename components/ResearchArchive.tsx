@@ -8,6 +8,9 @@
  * ("retired", "not offered", "carries no rights"), and says nothing about $402's value, price, scarcity or prospects.
  */
 
+import type { ReactNode } from 'react';
+import { AMENDED_ON } from '@/lib/amended-on';
+
 export const AMENDMENTS = [
   'PATH402 is retired. This page is kept as a record of the research. Nothing on it is offered or sold.',
   'Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].',
@@ -15,11 +18,15 @@ export const AMENDMENTS = [
   '$402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].',
 ] as const;
 
-/** `light` keeps the box light in dark mode, for pages that are always white (e.g. the academic paper). */
-export function ResearchArchive({ className = '', light = false }: { className?: string; light?: boolean }) {
+/**
+ * `light` keeps the box light in dark mode, for pages that are always white (e.g. the academic paper).
+ * `extra`: this page's own later amendments, from number 5, dated lib/amended-on.ts.
+ */
+export function ResearchArchive({ className = '', light = false, extra = [] }: { className?: string; light?: boolean; extra?: readonly string[] }) {
   const box = light ? 'border-zinc-900 bg-zinc-50' : 'border-zinc-900 dark:border-zinc-200 bg-zinc-50 dark:bg-zinc-950';
   const lead = light ? 'text-zinc-900' : 'text-zinc-900 dark:text-zinc-100';
   const list = light ? 'text-zinc-700' : 'text-zinc-700 dark:text-zinc-300';
+  const day = new Date(`${AMENDED_ON}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   return (
     <aside
       aria-label="Research archive"
@@ -35,18 +42,37 @@ export function ResearchArchive({ className = '', light = false }: { className?:
             Amendment {i + 1}, 8 Dec 2026: {text}
           </li>
         ))}
+        {extra.map((text, i) => (
+          <li key={`extra-${i}`} id={`amendment-${AMENDMENTS.length + i + 1}`}>
+            Amendment {AMENDMENTS.length + i + 1}, {day}: {text}
+          </li>
+        ))}
       </ol>
     </aside>
   );
 }
 
 /** Superscript marker after a struck line, linking to its amendment: <del>...</del><A n={2} /> */
-export function A({ n }: { n: 1 | 2 | 3 | 4 }) {
+export function A({ n }: { n: number }) {
   return (
     <sup className="ml-0.5 text-[0.65em] font-bold no-underline">
       <a href={`#amendment-${n}`} className="text-red-600 dark:text-red-400 hover:underline">
         [A{n}]
       </a>
     </sup>
+  );
+}
+
+/**
+ * A struck line and its markers. `block`: a whole passage. ⚠ Always with this, never with a line-through class alone: a screen reader, a search engine or an AI
+ * can't see a class, and would read the line as if it still held.
+ */
+export function Struck({ n, block = false, children }: { n: number | readonly number[]; block?: boolean; children: ReactNode }) {
+  return (
+    <>
+      <span className="sr-only">Struck out: </span>
+      <del className={block ? 'block opacity-60' : undefined}>{children}</del>
+      {[n].flat().map((x) => <A key={x} n={x} />)}
+    </>
   );
 }

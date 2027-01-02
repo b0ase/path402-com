@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ResearchArchive, A } from "@/components/ResearchArchive";
+import { ResearchArchive, Struck } from "@/components/ResearchArchive";
+
+const LATER = [
+  "Lines that promised returns, profit or earnings to early buyers or to AI agents have been struck through. Please don't rely on them. Nothing described on this page guarantees a return.",
+];
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -41,14 +45,14 @@ export default function DocsPage() {
   ];
 
   const tools = [
-    { name: "path402_discover", desc: "Probe a $address — get pricing, supply, revenue model", strike: 3 as const },
-    { name: "path402_evaluate", desc: "Budget check — should the agent buy? Returns ROI estimate", strike: 2 as const },
-    { name: "path402_acquire", desc: "Pay and receive token + content", strike: 3 as const },
-    { name: "path402_serve", desc: "Serve content to a requester and earn revenue", strike: 2 as const },
-    { name: "path402_wallet", desc: "View balance, tokens held, total spent/earned" },
-    { name: "path402_economics", desc: "Deep dive into breakeven, ROI projections", strike: 2 as const },
-    { name: "path402_batch_discover", desc: "Discover multiple $addresses at once", strike: 3 as const },
-    { name: "path402_price_schedule", desc: "See how price decays with supply", strike: 3 as const },
+    { name: "path402_discover", desc: "Probe a $address — get pricing, supply, revenue model", strike: 3 },
+    { name: "path402_evaluate", desc: "Budget check — should the agent buy? Returns ROI estimate", strike: [2, 5] },
+    { name: "path402_acquire", desc: "Pay and receive token + content", strike: 3 },
+    { name: "path402_serve", desc: "Serve content to a requester and earn revenue", strike: [2, 5] },
+    { name: "path402_wallet", desc: "View balance, tokens held, total spent/earned", strike: 5 },
+    { name: "path402_economics", desc: "Deep dive into breakeven, ROI projections", strike: [2, 5] },
+    { name: "path402_batch_discover", desc: "Discover multiple $addresses at once", strike: 3 },
+    { name: "path402_price_schedule", desc: "See how price decays with supply", strike: 3 },
     { name: "path402_set_budget", desc: "Configure the agent's spending budget" },
   ];
 
@@ -94,7 +98,7 @@ export default function DocsPage() {
               Read Full Specification →
             </Link>
           </motion.div>
-          <ResearchArchive />
+          <ResearchArchive extra={LATER} />
         </motion.div>
 
         {/* Table of Contents */}
@@ -134,10 +138,10 @@ export default function DocsPage() {
         >
           <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6">What is $402?</h2>
           <p className="text-zinc-400 mb-4 leading-relaxed">
-            <del>$402 is a protocol that turns any URL path into a priced, tokenised market. Put a{" "}
+            <Struck n={[2, 3]}>$402 is a protocol that turns any URL path into a priced, tokenised market. Put a{" "}
             <code className="text-zinc-900 dark:text-white bg-zinc-900 px-2 py-1 ">$</code> in front of a path segment
             and it becomes an economic object with a price curve, a supply count, holders who serve
-            the content, and revenue that flows to participants.</del><A n={2} /><A n={3} />
+            the content, and revenue that flows to participants.</Struck>
           </p>
           <p className="text-zinc-400 mb-4 leading-relaxed">
             The name combines:
@@ -160,8 +164,8 @@ export default function DocsPage() {
           variants={fadeIn}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><del>$addresses</del><A n={3} /></h2>
-          <div className="line-through opacity-60">
+          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><Struck n={3}>$addresses</Struck></h2>
+          <Struck block n={3}>
           <p className="text-zinc-400 mb-4 leading-relaxed">
             Content behind <code className="text-zinc-900 dark:text-white bg-zinc-900 px-2 py-1 ">$</code> path segments
             is $402-gated. Each segment is an independent market.
@@ -178,7 +182,7 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
             Each <code className="text-zinc-900 dark:text-white bg-zinc-900 px-1 ">$</code> segment creates a new market
             with its own price curve, supply, and token holders.
           </p>
-          </div>
+          </Struck>
         </motion.section>
 
         {/* Pricing Models */}
@@ -194,9 +198,10 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
             className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"
             variants={fadeIn}
           >
-            <del>Pricing Models</del><A n={2} /><A n={3} />
+            <Struck n={[2, 3]}>Pricing Models</Struck>
           </motion.h2>
-          <div className="space-y-4 line-through opacity-60">
+          <Struck block n={[2, 3, 5]}>
+          <div className="space-y-4">
             {pricingModels.map((model, i) => (
               <motion.div
                 key={i}
@@ -216,6 +221,7 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
               </motion.div>
             ))}
           </div>
+          </Struck>
         </motion.section>
 
         {/* Issuer Verification */}
@@ -228,10 +234,10 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
           variants={fadeIn}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><del>Issuer Verification</del><A n={3} /></h2>
+          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><Struck n={3}>Issuer Verification</Struck></h2>
           <p className="text-zinc-400 mb-6 leading-relaxed">
-            <del>Issuers must prove domain control (DNS + well-known) and bind it to a BSV address
-            with an on-chain signature. Use this panel to generate the template and check status.</del><A n={3} />
+            <Struck n={3}>Issuers must prove domain control (DNS + well-known) and bind it to a BSV address
+            with an on-chain signature. Use this panel to generate the template and check status.</Struck>
             {" "}Full spec: <Link className="text-blue-400 hover:text-blue-300" href="/docs/domain-verification">Domain Verification</Link>
           </p>
           <p className="text-zinc-500 text-sm">
@@ -310,7 +316,7 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
                     whileHover={{ backgroundColor: "rgba(255,255,255,0.02)" }}
                   >
                     <td className="py-3 font-mono text-blue-400">{tool.name}</td>
-                    <td className="py-3">{tool.strike ? <><del>{tool.desc}</del><A n={tool.strike} /></> : tool.desc}</td>
+                    <td className="py-3">{tool.strike ? <Struck n={tool.strike}>{tool.desc}</Struck> : tool.desc}</td>
                   </motion.tr>
                 ))}
               </tbody>
@@ -328,8 +334,8 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
           variants={fadeIn}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><del>Self-Funding Agents</del><A n={2} /></h2>
-          <div className="line-through opacity-60">
+          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-6"><Struck n={[2, 5]}>Self-Funding Agents</Struck></h2>
+          <Struck block n={[2, 5]}>
           <p className="text-zinc-400 mb-4 leading-relaxed">
             The vision: an AI agent that starts with a small balance and grows it by:
           </p>
@@ -351,7 +357,7 @@ $example.com/$blog/$my-post     → content token (the actual content)`}
             <li><strong className="text-zinc-900 dark:text-white">Serve actively:</strong> Revenue only flows when you serve and provide BRC-104 proof.</li>
             <li><strong className="text-zinc-900 dark:text-white">Monitor ROI:</strong> Use path402_servable to track performance and BRC-24 signals.</li>
           </ul>
-          </div>
+          </Struck>
         </motion.section>
 
         {/* Links */}
