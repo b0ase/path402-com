@@ -2,7 +2,11 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { ResearchArchive, A } from '@/components/ResearchArchive'
+import { ResearchArchive, Struck } from '@/components/ResearchArchive';
+
+const LATER = [
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. More lines about earning $402 and about how it was distributed have been struck through today.",
+];
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -34,8 +38,8 @@ const tokenomics = [
   { label: 'Token Standard', value: 'BSV-21 (PoW20)' },
   { label: 'Symbol', value: '$402' },
   { label: 'Max Supply', value: '21,000,000' },
-  { label: 'Pre-mine', value: '0%' },
-  { label: 'Distribution', value: '100% Mined' },
+  { label: 'Pre-mine', value: '0%', strike: true },
+  { label: 'Distribution', value: '100% Mined', strike: true },
   { label: 'Mining Method', value: 'Proof of Indexing' },
   { label: 'Network', value: 'Bitcoin SV' },
   { label: 'Protocol', value: 'PATH402 (x402)' },
@@ -50,6 +54,7 @@ const useCases = [
   {
     title: 'Proof of Indexing',
     desc: 'Run a path402d node. Index BSV-21 tokens on the network. Earn $402 for every block you index correctly. No GPUs needed — just uptime and honesty.',
+    strike: 5,
   },
   {
     title: 'Service Payments',
@@ -61,7 +66,7 @@ export default function Token402Page() {
   return (
     <main className="min-h-screen bg-black text-white overflow-hidden">
       <div className="max-w-4xl mx-auto px-6 pt-6 relative z-20">
-        <ResearchArchive />
+        <ResearchArchive extra={LATER} />
       </div>
 
       {/* ── HERO ── */}
@@ -129,9 +134,9 @@ export default function Token402Page() {
             custom={0.7}
             className="mt-8 text-zinc-400 max-w-2xl mx-auto text-base leading-relaxed"
           >
-            <del>The native utility token of the PATH402 protocol.</del><A n={4} /> 21 million tokens.
-            <del>Zero pre-mine. 100% earned through Proof of Indexing.</del><A n={4} />
-            <del>Every x402 payment leaves a permanent on-chain receipt — and $402 is the fuel.</del><A n={4} />
+            <Struck n={4}>The native utility token of the PATH402 protocol.</Struck> 21 million tokens.{' '}
+            <Struck n={4}>Zero pre-mine. 100% earned through Proof of Indexing.</Struck>{' '}
+            <Struck n={4}>Every x402 payment leaves a permanent on-chain receipt — and $402 is the fuel.</Struck>
           </motion.p>
 
           <motion.div
@@ -186,15 +191,15 @@ export default function Token402Page() {
           >
             <p>
               <strong className="text-white">$402</strong> is a BSV-21 token minted using the{' '}
-              <strong className="text-blue-400">PoW20</strong> (Proof of Work 20) standard on Bitcoin SV.
-              <del>It powers the PATH402 micropayment protocol — the infrastructure layer that turns any URL
-              into a pay-per-use endpoint via HTTP 402.</del><A n={4} />
+              <strong className="text-blue-400">PoW20</strong> (Proof of Work 20) standard on Bitcoin SV.{' '}
+              <Struck n={4}>It powers the PATH402 micropayment protocol — the infrastructure layer that turns any URL
+              into a pay-per-use endpoint via HTTP 402.</Struck>
             </p>
             <p>
-              <del>Unlike most tokens, <strong className="text-white">$402 has zero pre-mine</strong>. Every single token in
+              <Struck n={4}>Unlike most tokens, <strong className="text-white">$402 has zero pre-mine</strong>. Every single token in
               circulation was earned through <strong className="text-blue-400">Proof of Indexing</strong> — running a
               path402d daemon node that indexes BSV-21 tokens on the Bitcoin SV blockchain. No ICO, no VC allocation,
-              no team tokens. Pure utility, pure work.</del><A n={4} />
+              no team tokens. Pure utility, pure work.</Struck>
             </p>
             <p>
               The protocol uses HTTP status code <code className="text-blue-400 font-mono">402 Payment Required</code> — a
@@ -248,10 +253,10 @@ export default function Token402Page() {
               {tokenomics.map((item, i) => (
                 <div key={item.label} className="flex justify-between items-center px-8 py-4">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
-                    {item.label}
+                    {item.strike ? <Struck n={5}>{item.label}</Struck> : item.label}
                   </span>
                   <span className={`text-sm font-bold text-white ${i === 1 ? 'font-display' : ''}`}>
-                    {item.value}
+                    {item.strike ? <Struck n={5}>{item.value}</Struck> : item.value}
                   </span>
                 </div>
               ))}
@@ -266,15 +271,14 @@ export default function Token402Page() {
             custom={0.4}
             className="mt-12 text-center"
           >
-            <div className="line-through opacity-60">
+            <Struck block n={4}>
               <div className="text-6xl font-bold text-blue-400 mb-2 font-display">
                 21M
               </div>
               <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-zinc-500">
                 Maximum Supply — Mirrors Bitcoin
               </div>
-            </div>
-            <A n={4} />
+            </Struck>
           </motion.div>
         </div>
       </section>
@@ -313,14 +317,14 @@ export default function Token402Page() {
             className="space-y-6 text-zinc-400 leading-relaxed mb-12"
           >
             <p>
-              $402 is mined through <strong className="text-white">Proof of Indexing</strong> — a novel consensus mechanism
-              where nodes earn tokens by performing useful work: indexing BSV-21 token transactions on the
-              Bitcoin SV blockchain.
+              $402 is mined through <strong className="text-white">Proof of Indexing</strong> — a novel consensus mechanism{' '}
+              <Struck n={5}>where nodes earn tokens by performing useful work: indexing BSV-21 token transactions on the
+              Bitcoin SV blockchain.</Struck>
             </p>
             <p>
               Run a <code className="text-blue-400 font-mono">path402d</code> daemon. Connect to the BSV network.
-              Index token transfers, mints, and burns. Submit your index proofs. Earn $402 proportional to
-              the work you contribute.
+              Index token transfers, mints, and burns. Submit your index proofs. <Struck n={5}>Earn $402 proportional to
+              the work you contribute.</Struck>
             </p>
             <p>
               No GPUs. No ASICs. No wasted energy. The mining process itself builds and maintains the
@@ -345,16 +349,16 @@ export default function Token402Page() {
                 { step: '01', label: 'Run Node', desc: 'Deploy path402d daemon' },
                 { step: '02', label: 'Index', desc: 'Scan BSV-21 transactions' },
                 { step: '03', label: 'Prove', desc: 'Submit index proofs' },
-                { step: '04', label: 'Earn', desc: 'Receive $402 tokens' },
+                { step: '04', label: 'Earn', desc: 'Receive $402 tokens', strike: true },
               ].map((s) => (
                 <div key={s.step} className="text-center py-4">
                   <div className="text-2xl font-bold text-blue-500/30 mb-2 font-display">
                     {s.step}
                   </div>
                   <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-300 mb-1">
-                    {s.label}
+                    {s.strike ? <Struck n={5}>{s.label}</Struck> : s.label}
                   </div>
-                  <div className="text-xs text-zinc-500">{s.desc}</div>
+                  <div className="text-xs text-zinc-500">{s.strike ? <Struck n={5}>{s.desc}</Struck> : s.desc}</div>
                 </div>
               ))}
             </div>
@@ -403,7 +407,7 @@ export default function Token402Page() {
 
                 <h3 className="text-lg font-bold mb-3 font-display">{uc.title}</h3>
                 <p className="text-sm text-zinc-400 leading-relaxed">
-                  {uc.strike ? <><del>{uc.desc}</del><A n={uc.strike} /></> : uc.desc}
+                  {uc.strike ? <Struck n={uc.strike}>{uc.desc}</Struck> : uc.desc}
                 </p>
               </motion.div>
             ))}
@@ -464,7 +468,7 @@ export default function Token402Page() {
                   <div className="flex items-center gap-3 mb-1">
                     <span className="font-bold font-display">{p.name}</span>
                     <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
-                      {p.strike ? <><del>{p.purpose}</del><A n={p.strike} /></> : p.purpose}
+                      {p.strike ? <Struck n={p.strike}>{p.purpose}</Struck> : p.purpose}
                     </span>
                     {p.active && (
                       <span className="relative flex h-2 w-2">
@@ -473,7 +477,7 @@ export default function Token402Page() {
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-zinc-500">{p.strike ? <del>{p.desc}</del> : p.desc}</p>
+                  <p className="text-sm text-zinc-500">{p.strike ? <Struck n={p.strike}>{p.desc}</Struck> : p.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -486,7 +490,7 @@ export default function Token402Page() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="text-4xl font-bold text-blue-400 mb-4 font-display">$402</div>
           <p className="text-sm text-zinc-500 mb-8">
-            21M supply. 0% pre-mine. 100% mined via Proof of Indexing. BSV-21 PoW20.
+            21M supply. <Struck n={5}>0% pre-mine. 100% mined via Proof of Indexing.</Struck> BSV-21 PoW20.
           </p>
           <div className="flex gap-4 justify-center">
             <a

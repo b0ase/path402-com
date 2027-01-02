@@ -77,7 +77,7 @@ export default function DocsPage() {
             </Link>
           </motion.div>
           <motion.h1
-            className="text-5xl font-bold text-zinc-900 dark:text-white mb-4"
+            className="text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white mb-4"
             variants={fadeIn}
             transition={{ duration: 0.6 }}
           >

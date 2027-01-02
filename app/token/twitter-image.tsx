@@ -117,7 +117,6 @@ export default async function Image() {
             ['Supply', '21,000,000'],
             ['Per Mint', '50'],
             ['Halving', '210K'],
-            ['Pre-mine', '0%'],
             ['Standard', 'BSV-21'],
           ].map(([label, value]) => (
             <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>

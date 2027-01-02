@@ -1,7 +1,12 @@
 import fs from 'fs';
 import path from 'path';
+import type { ReactElement } from 'react';
 import Link from 'next/link';
-import { ResearchArchive, A } from '@/components/ResearchArchive';
+import { ResearchArchive, Struck } from '@/components/ResearchArchive';
+
+const LATER = [
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them.",
+];
 
 type Block =
   | { type: 'heading'; level: number; text: string }
@@ -93,6 +98,7 @@ export default function DomainVerificationDocPage() {
   const retiredFrom = blocks.findIndex((b) => b.type === 'heading' && b.text === 'Helper Endpoints');
   const isStruck = (idx: number) => retiredFrom >= 0 && idx >= retiredFrom;
   const isIntro = (idx: number) => idx === blocks.findIndex((b) => b.type === 'paragraph');
+  const struckBlock = (idx: number, el: ReactElement) => (isStruck(idx) ? <Struck key={idx} block n={1}>{el}</Struck> : el);
 
   return (
     <div className="min-h-screen bg-white dark:bg-black pt-20">
@@ -102,7 +108,7 @@ export default function DomainVerificationDocPage() {
             ← Back to Docs
           </Link>
           <h1 className="text-5xl font-bold text-zinc-900 dark:text-white">Domain Verification</h1>
-          <ResearchArchive />
+          <ResearchArchive extra={LATER} />
         </div>
 
         <div className="space-y-6">
@@ -112,28 +118,27 @@ export default function DomainVerificationDocPage() {
               const Tag = level === 2 ? 'h2' : level === 3 ? 'h3' : level === 4 ? 'h4' : level === 5 ? 'h5' : 'h6';
               return (
                 <Tag key={idx} className={`text-zinc-900 dark:text-white font-bold text-2xl ${isStruck(idx) ? 'opacity-60' : ''}`}>
-                  {isStruck(idx) ? <del>{block.text}</del> : block.text}
-                  {idx === retiredFrom && <A n={1} />}
+                  {isStruck(idx) ? <Struck n={1}>{block.text}</Struck> : block.text}
                 </Tag>
               );
             }
             if (block.type === 'paragraph') {
-              return (
-                <p key={idx} className={`text-zinc-400 leading-relaxed ${isStruck(idx) ? 'line-through opacity-60' : ''}`}>
-                  {isIntro(idx) ? <><del>{block.text}</del><A n={3} /></> : block.text}
+              return struckBlock(idx,
+                <p key={idx} className="text-zinc-400 leading-relaxed">
+                  {isIntro(idx) ? <Struck n={3}>{block.text}</Struck> : block.text}
                 </p>
               );
             }
             if (block.type === 'code') {
-              return (
-                <pre key={idx} className={`bg-zinc-900 text-zinc-200 text-sm p-4 overflow-x-auto ${isStruck(idx) ? 'line-through opacity-60' : ''}`}>
+              return struckBlock(idx,
+                <pre key={idx} className="bg-zinc-900 text-zinc-200 text-sm p-4 overflow-x-auto">
                   {block.text}
                 </pre>
               );
             }
             if (block.type === 'ul') {
-              return (
-                <ul key={idx} className={`list-disc list-inside text-zinc-400 space-y-2 ${isStruck(idx) ? 'line-through opacity-60' : ''}`}>
+              return struckBlock(idx,
+                <ul key={idx} className="list-disc list-inside text-zinc-400 space-y-2">
                   {block.items.map((item, itemIdx) => (
                     <li key={itemIdx}>{item}</li>
                   ))}
@@ -141,8 +146,8 @@ export default function DomainVerificationDocPage() {
               );
             }
             if (block.type === 'ol') {
-              return (
-                <ol key={idx} className={`list-decimal list-inside text-zinc-400 space-y-2 ${isStruck(idx) ? 'line-through opacity-60' : ''}`}>
+              return struckBlock(idx,
+                <ol key={idx} className="list-decimal list-inside text-zinc-400 space-y-2">
                   {block.items.map((item, itemIdx) => (
                     <li key={itemIdx}>{item}</li>
                   ))}
