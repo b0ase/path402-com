@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ResearchArchive, Struck } from "@/components/ResearchArchive";
 
 const LATER = [
-  "Lines that promised returns, profit or earnings to early buyers or to AI agents were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. Nothing described on this page guarantees a return. One more line of the same kind has been struck through today.",
+  "Lines that promised returns, profit or earnings to early buyers or to AI agents were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. Nothing described on this page guarantees a return. One more line of the same kind has been struck through with this amendment.",
 ];
 
 const fadeIn = {
