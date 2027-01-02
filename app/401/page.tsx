@@ -2,7 +2,12 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ResearchArchive, A } from '@/components/ResearchArchive';
+import { ResearchArchive, Struck } from '@/components/ResearchArchive';
+
+const LATER = [
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them.",
+  "Two things described on this page were designed but never built: writing the encrypted ID itself to the blockchain, and network nodes trusting each other by their $401 identity. Those parts describe the idea, not a working service. The encrypted ID is kept in our own database, and the system is designed to write only its fingerprint to the blockchain. New identities aren't being written to the blockchain at the moment.",
+];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -43,7 +48,7 @@ export default function Page401() {
     <div className="min-h-screen bg-white dark:bg-black text-zinc-900 dark:text-white">
 
       <div className="max-w-4xl mx-auto px-6 pt-6">
-        <ResearchArchive />
+        <ResearchArchive extra={LATER} />
       </div>
 
       {/* ═══ HERO ═══ */}
@@ -264,7 +269,7 @@ export default function Page401() {
               {
                 step: '04',
                 title: 'Pair with $402',
-                desc: <>Your $401 unlocks the full protocol. <del>Earn dividends,</del><A n={2} /> operate nodes, write legally binding documents, commit code with attribution.</>,
+                desc: <>Your $401 unlocks the full protocol. <Struck n={2}>Earn dividends,</Struck> operate nodes, write legally binding documents, commit code with attribution.</>,
                 accent: true,
               },
             ].map((item, i) => (
@@ -322,7 +327,7 @@ export default function Page401() {
                 ].map(([label, desc, n]) => (
                   <div key={label} className="flex gap-4">
                     <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-zinc-500 w-24 shrink-0 pt-0.5">{label}</span>
-                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{n ? <><del>{desc}</del><A n={n as 2} /></> : desc}</span>
+                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{n ? <Struck n={n as number}>{desc}</Struck> : desc}</span>
                   </div>
                 ))}
               </div>
@@ -340,14 +345,14 @@ export default function Page401() {
                 ].map(([label, desc, n]) => (
                   <div key={label} className="flex gap-4">
                     <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-zinc-500 w-24 shrink-0 pt-0.5">{label}</span>
-                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{n ? <><del>{desc}</del><A n={n as 2 | 4} /></> : desc}</span>
+                    <span className="text-sm text-zinc-600 dark:text-zinc-400">{n ? <Struck n={n as number}>{desc}</Struck> : desc}</span>
                   </div>
                 ))}
               </div>
             </motion.div>
           </div>
           <motion.p custom={0.3} variants={fadeIn} className="text-zinc-500 text-xs mt-4 font-mono">
-            Anonymous by default. Identity when you choose it. The $401 is never required for basic browsing &mdash; <del>only for building, earning, and owning.</del><A n={2} />
+            Anonymous by default. Identity when you choose it. The $401 is never required for basic browsing &mdash; <Struck n={2}>only for building, earning, and owning.</Struck>
           </motion.p>
         </div>
       </motion.section>
@@ -380,7 +385,7 @@ export default function Page401() {
               {
                 icon: '\u26A1',
                 title: 'Node Operations',
-                desc: <>Run a path402d node with a verified identity. Other nodes trust you. <del>The network rewards you. Indexing becomes income.</del><A n={2} /></>,
+                desc: <>Run a path402d node with a verified identity. Other nodes trust you. <Struck n={2}>The network rewards you. Indexing becomes income.</Struck></>,
                 tag: 'path402d',
               },
               {
@@ -413,10 +418,10 @@ export default function Page401() {
               >
                 <div className="text-2xl mb-3 opacity-60">{item.icon}</div>
                 <h3 className="text-sm font-black uppercase tracking-wider mb-2">
-                  {item.strike ? <><del>{item.title}</del><A n={item.strike} /></> : item.title}
+                  {item.strike ? <Struck n={item.strike}>{item.title}</Struck> : item.title}
                 </h3>
-                <p className="text-zinc-500 text-sm mb-3">{item.strike ? <del>{item.desc}</del> : item.desc}</p>
-                <span className="text-[8px] font-mono text-red-500 uppercase tracking-widest">{item.strike ? <del>{item.tag}</del> : item.tag}</span>
+                <p className="text-zinc-500 text-sm mb-3">{item.strike ? <Struck n={item.strike}>{item.desc}</Struck> : item.desc}</p>
+                <span className="text-[8px] font-mono text-red-500 uppercase tracking-widest">{item.strike ? <Struck n={item.strike}>{item.tag}</Struck> : item.tag}</span>
               </motion.div>
             ))}
           </div>
@@ -459,7 +464,7 @@ export default function Page401() {
                     key={activity}
                     className={`${i < 8 ? 'border-b border-zinc-200 dark:border-zinc-800' : ''} hover:bg-zinc-50 dark:hover:bg-zinc-900/20 transition-colors`}
                   >
-                    <td className="p-4 text-sm">{n ? <><del>{activity}</del><A n={n as 2 | 3} /></> : activity}</td>
+                    <td className="p-4 text-sm">{n ? <Struck n={n as number}>{activity}</Struck> : activity}</td>
                     <td className={`p-4 text-center text-sm ${needs401 === '\u2713' ? 'text-red-500 font-bold' : needs401 === 'Optional' ? 'text-amber-500' : 'text-zinc-400'}`}>
                       {needs401}
                     </td>
@@ -472,7 +477,7 @@ export default function Page401() {
             </table>
           </div>
           <motion.p custom={0.3} variants={fadeIn} className="text-zinc-500 text-xs mt-4 font-mono">
-            Anonymous by default. <del>The protocol doesn&apos;t require identity until you want to build, earn, or own.</del><A n={2} />
+            Anonymous by default. <Struck n={2}>The protocol doesn&apos;t require identity until you want to build, earn, or own.</Struck>
           </motion.p>
         </div>
       </motion.section>

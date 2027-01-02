@@ -2,7 +2,8 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { marked } from 'marked';
 import type { Metadata } from 'next';
-import { ResearchArchive } from '@/components/ResearchArchive';
+import matter from 'gray-matter';
+import { AMENDMENTS, ResearchArchive, Struck } from '@/components/ResearchArchive';
 
 export const metadata: Metadata = {
   title: 'The X Protocol: x401 / x402 / x403 (research archive) — PATH402',
@@ -20,9 +21,10 @@ export const metadata: Metadata = {
   },
 };
 
-// The source file is the inscribed document (its SHA-256 is shown below), so it stays byte-for-byte unchanged.
-// The 8 Dec 2026 strikes are applied here, at render time: each exact phrase is struck and marked with its amendment.
-const STRIKES: Array<[string, 2 | 3 | 4]> = [
+const MARKED = "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them.";
+
+/** The five lines this site struck on 8 December 2026. They keep the marks they had, so that Amendments 2, 3 and 4 stay true of this page. */
+const FIRST_STRUCK: [string, number][] = [
   ['Revenue share on strand mints originating from your domain', 2],
   ['Tokens are tradeable — sell access you no longer need', 3],
   ['Cross-site purchasing power (tokens work on any x402-enabled site)', 3],
@@ -30,21 +32,25 @@ const STRIKES: Array<[string, 2 | 3 | 4]> = [
   ['More token demand → higher token price → more miners index', 4],
 ];
 
-function strike(markdown: string): string {
-  return STRIKES.reduce(
-    (md, [text, n]) => md.split(text).join(`~~${text}~~<sup><a href="#amendment-${n}">[A${n}]</a></sup>`),
-    markdown,
-  );
-}
+const mark = (n: number) => `<sup><a href="#amendment-${n}">[A${n}]</a></sup>`;
 
+/**
+ * The paper, corrected in plain sight: the strikes and the three amendments are in the file itself, which is the same as b0ase.com's and path401.com's. Here its
+ * [A1] to [A3] follow this site's own four, as [A5] to [A7]. ⚠ The version on the chain is that of 12 February 2026 (its SHA-256 is below). Take the marks and our
+ * one note above the drawing away and, but for one renumbered standard, this is that text.
+ */
 function getWhitepaper() {
-  const filePath = resolve(process.cwd(), 'docs/X-PROTOCOL-WHITEPAPER.md');
-  const markdown = readFileSync(filePath, 'utf-8');
-  return marked.parse(strike(markdown));
+  const { content, data } = matter(readFileSync(resolve(process.cwd(), 'docs/X-PROTOCOL-WHITEPAPER.md'), 'utf-8'));
+  const first = AMENDMENTS.length;
+  const numbered = content.replace(/ \[\[A(\d)\]\]\(#A\1\)/g, (_, n) => mark(first + Number(n)));
+  const withOld = FIRST_STRUCK.reduce((text, [line, n]) => text.replace(`~~${line}~~`, `~~${line}~~${mark(n)}`), numbered);
+  // "Struck out" in words too, as in components/ResearchArchive: a screen reader doesn't announce a line through text.
+  const html = (marked.parse(withOld) as string).replaceAll('<del>', '<span class="sr-only">Struck out: </span><del>');
+  return { html, amendments: data.amendments as string[] };
 }
 
 export default function XProtocolPage() {
-  const html = getWhitepaper() as string;
+  const { html, amendments } = getWhitepaper();
 
   return (
     <div className="min-h-screen bg-white dark:bg-black text-zinc-900 dark:text-white">
@@ -57,7 +63,7 @@ export default function XProtocolPage() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
             </span>
             <span className="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-zinc-500">
-              Inscribed on BSV
+              <Struck n={7}>Inscribed on BSV</Struck>
             </span>
           </div>
           <a
@@ -97,7 +103,7 @@ export default function XProtocolPage() {
 
       {/* Whitepaper content */}
       <article className="max-w-6xl mx-auto px-3 py-8 md:py-14">
-        <ResearchArchive />
+        <ResearchArchive extra={[...amendments, MARKED]} />
         <style>{`
           .wp h1 {
             font-family: var(--font-orbitron), monospace;
@@ -215,6 +221,10 @@ export default function XProtocolPage() {
             margin: 3rem 0;
           }
           .wp table {
+            /* A wide table scrolls inside itself on a phone, not the whole page (relative: so that the hidden words stay inside it too). */
+            position: relative;
+            display: block;
+            overflow-x: auto;
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 1.5rem;
@@ -263,7 +273,7 @@ export default function XProtocolPage() {
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-2 h-2 rounded-full bg-blue-500" />
             <span className="text-[9px] font-mono font-bold text-zinc-400 uppercase tracking-[0.2em]">
-              Permanently inscribed on the Bitcoin blockchain
+              The version of 12 February 2026 is on the blockchain. <Struck n={7}>Permanently inscribed on the Bitcoin blockchain</Struck>
             </span>
           </div>
           <div className="border border-zinc-800 bg-zinc-950 p-4 rounded text-left font-mono text-[10px] space-y-1.5">
@@ -294,7 +304,7 @@ export default function XProtocolPage() {
             </div>
           </div>
           <p className="text-[8px] font-mono text-zinc-600 mt-4">
-            Open BSV License v4. This document cannot be edited or deleted.
+            Open BSV License v4. <Struck n={7}>This document cannot be edited or deleted.</Struck>
           </p>
         </div>
       </div>
