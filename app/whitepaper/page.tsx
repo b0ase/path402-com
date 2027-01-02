@@ -7,7 +7,7 @@ import { useEffect, Suspense } from 'react';
 import { ResearchArchive, Struck } from '@/components/ResearchArchive';
 
 const LATER = [
-  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. Lines about earning $402 and about a token that would pay for the network have been struck through today.",
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. Lines about earning $402 and about a token that would pay for the network have been struck through with this amendment.",
 ];
 
 const fadeIn = {

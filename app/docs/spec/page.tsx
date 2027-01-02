@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ResearchArchive, Struck } from "@/components/ResearchArchive";
 
 const LATER = [
-  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. The lines about indexers earning a fee have been struck through today.",
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. The lines about indexers earning a fee have been struck through with this amendment.",
 ];
 
 const fadeIn = {

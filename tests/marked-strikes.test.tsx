@@ -41,7 +41,7 @@ for (const p of PAGES) it(`${p.path}: every struck line says so in words, and no
   const left = standing(rest);
   expect(left.match(/.{0,40}(dividend|\bstak(e|ing|er)|\bearn|profit|early buyer|resell|resale|secondary market|\btrade\b|bearer share|shareholder|\breward|remain valid|now minted|pre-mine).{0,40}/i)?.[0]).toBeUndefined();
   for (const line of p.today ?? []) { expect([line, words(rest).includes(line)]).toEqual([line, true]); expect([line, left.includes(line)]).toEqual([line, false]); }
-  if (p.says) expect(words(box)).toContain(p.says); else expect(words(box)).not.toContain('today');
+  if (p.says) expect(words(box)).toContain(p.says); else expect(words(box)).not.toContain('with this amendment');
 });
 
 it('/whitepaper: only the print helper waits for the browser, so the server sends the paper and its amendments', () => {

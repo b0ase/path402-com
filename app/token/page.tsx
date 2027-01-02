@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ResearchArchive, Struck } from "@/components/ResearchArchive";
 
 const LATER = [
-  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. More lines about earning $402 tokens by running a node, and the line on how the tokens were distributed, have been struck through today.",
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. More lines about earning $402 tokens by running a node, and the line on how the tokens were distributed, have been struck through with this amendment.",
   "The sale mentioned here ended in February 2026. This page isn't an offer of any token.",
   "The picture used when sharing this page listed a pre-mine of 0%. We couldn't confirm that, so it has been taken out.",
 ];

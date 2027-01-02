@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ResearchArchive, Struck } from '@/components/ResearchArchive';
 
 const LATER = [
-  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. More lines about earning $402 and about how it was distributed have been struck through today.",
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. More lines about earning $402 and about how it was distributed have been struck through with this amendment.",
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const
