@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ResearchArchive, A } from "@/components/ResearchArchive";
+import { ResearchArchive, Struck } from "@/components/ResearchArchive";
+
+const LATER = [
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. More lines about earning $402 tokens by running a node, and the line on how the tokens were distributed, have been struck through with this amendment.",
+  "The sale mentioned here ended in February 2026. This page isn't an offer of any token.",
+  "The picture used when sharing this page listed a pre-mine of 0%. We couldn't confirm that, so it has been taken out.",
+];
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -33,7 +39,7 @@ export default function TokenPage() {
               </Link>
             </motion.div>
 
-            <ResearchArchive />
+            <ResearchArchive extra={LATER} />
 
             <motion.div
               className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-[10px] uppercase tracking-widest text-zinc-500 mb-8"
@@ -53,8 +59,8 @@ export default function TokenPage() {
               className="text-zinc-600 dark:text-zinc-400 max-w-2xl mb-12"
               variants={fadeIn}
             >
-              The $402 token is now earned by running the network &mdash; not purchased.
-              <del>Download the client, serve content, and earn tokens through Proof of Work.</del><A n={4} />
+              <Struck n={5}>The $402 token is now earned by running the network &mdash; not purchased.</Struck>{' '}
+              <Struck n={4}>Download the client, serve content, and earn tokens through Proof of Work.</Struck>
             </motion.p>
 
             {/* What Changed */}
@@ -66,12 +72,13 @@ export default function TokenPage() {
                 Token Model Update
               </h2>
               <p className="text-sm text-amber-700 dark:text-amber-500 mb-4">
-                The original $402 token sale has been replaced by the <strong>$402 POW20</strong> model.
-                Tokens are now minted through computational work performed by network participants, not through direct purchase.
+                The original $402 token sale has been replaced by the <strong>$402 POW20</strong> model.{' '}
+                <Struck n={5}>Tokens are now minted through computational work performed by network participants, not through direct purchase.</Struck>
               </p>
               <p className="text-sm text-amber-700 dark:text-amber-500">
-                If you hold existing $402 tokens from the original sale, they remain valid. The POW20 model distributes
-                new supply to operators who actually run the infrastructure.
+                <Struck n={6}>If you hold existing $402 tokens from the original sale, they remain valid.</Struck>{' '}
+                <Struck n={5}>The POW20 model distributes
+                new supply to operators who actually run the infrastructure.</Struck>
               </p>
             </motion.div>
 
@@ -96,16 +103,16 @@ export default function TokenPage() {
                   <div className="text-2xl font-black mb-3">02</div>
                   <h3 className="text-sm font-bold uppercase tracking-wide mb-2">Prove Your Work</h3>
                   <p className="text-zinc-500 text-sm">
-                    The HTM contract (BRC-116 Proof of Indexing) requires nodes to index BSV-21 tokens.
-                    Nodes that index and serve content earn $402 mining rewards.
+                    The HTM contract (BRC-116 Proof of Indexing) requires nodes to index BSV-21 tokens.{' '}
+                    <Struck n={5}>Nodes that index and serve content earn $402 mining rewards.</Struck>
                   </p>
                 </div>
                 <div className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-zinc-950">
                   <div className="text-2xl font-black mb-3">03</div>
-                  <h3 className="text-sm font-bold uppercase tracking-wide mb-2">Earn $402 Tokens</h3>
+                  <h3 className="text-sm font-bold uppercase tracking-wide mb-2"><Struck n={5}>Earn $402 Tokens</Struck></h3>
                   <p className="text-zinc-500 text-sm">
-                    Tokens are minted to your wallet as you contribute to the network.
-                    <del>More work = more tokens. No middleman, no purchase required.</del><A n={4} />
+                    <Struck n={5}>Tokens are minted to your wallet as you contribute to the network.</Struck>{' '}
+                    <Struck n={4}>More work = more tokens. No middleman, no purchase required.</Struck>
                   </p>
                 </div>
               </div>
@@ -122,13 +129,13 @@ export default function TokenPage() {
               <div className="space-y-4 text-sm text-zinc-600 dark:text-zinc-400">
                 <p>
                   <strong className="text-zinc-900 dark:text-white">Network bootstrapping:</strong> The $402 protocol
-                  needs operators running nodes before it becomes useful. <del>POW20 incentivizes early infrastructure
-                  by rewarding the people who actually build and maintain it.</del><A n={2} />
+                  needs operators running nodes before it becomes useful. <Struck n={2}>POW20 incentivizes early infrastructure
+                  by rewarding the people who actually build and maintain it.</Struck>
                 </p>
                 <p>
-                  <strong className="text-zinc-900 dark:text-white">Fair distribution:</strong> <del>Tokens go to contributors,
+                  <strong className="text-zinc-900 dark:text-white">Fair distribution:</strong> <Struck n={2}>Tokens go to contributors,
                   not speculators. If you run a node, index transactions, and serve content &mdash; you earn.
-                  The more infrastructure you provide, the more you receive.</del><A n={2} />
+                  The more infrastructure you provide, the more you receive.</Struck>
                 </p>
                 <p>
                   <strong className="text-zinc-900 dark:text-white">Operator visibility:</strong> POW20 mining requires
@@ -151,18 +158,18 @@ export default function TokenPage() {
                   <h3 className="text-sm font-bold mb-4 uppercase tracking-wide">$402 Protocol Token</h3>
                   <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
                     <li><strong className="text-zinc-900 dark:text-white">Standard:</strong> BSV-21 (PoW20 HTM)</li>
-                    <li><strong className="text-zinc-900 dark:text-white">Supply:</strong> 21,000,000 <del>(mirrors Bitcoin)</del><A n={4} /></li>
-                    <li><strong className="text-zinc-900 dark:text-white">Distribution:</strong> 100% mined, 0% pre-mine</li>
+                    <li><strong className="text-zinc-900 dark:text-white">Supply:</strong> 21,000,000 <Struck n={4}>(mirrors Bitcoin)</Struck></li>
+                    <li><strong className="text-zinc-900 dark:text-white">Distribution:</strong> <Struck n={5}>100% mined, 0% pre-mine</Struck></li>
                   </ul>
                 </div>
                 <div className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-zinc-950">
-                  <h3 className="text-sm font-bold mb-4 uppercase tracking-wide"><del>Path Tokens ($yourname)</del><A n={3} /></h3>
-                  <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 line-through opacity-60">
+                  <h3 className="text-sm font-bold mb-4 uppercase tracking-wide"><Struck n={3}>Path Tokens ($yourname)</Struck></h3>
+                  <Struck block n={3}><ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
                     <li><strong className="text-zinc-900 dark:text-white">Minted by:</strong> Anyone, for any path</li>
                     <li><strong className="text-zinc-900 dark:text-white">Pricing:</strong> ascending bonding curve (default)</li>
                     <li><strong className="text-zinc-900 dark:text-white">1 Token:</strong> 1 second of access</li>
                     <li><strong className="text-zinc-900 dark:text-white">Tradeable:</strong> Secondary markets</li>
-                  </ul>
+                  </ul></Struck>
                 </div>
               </div>
             </motion.div>

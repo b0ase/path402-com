@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ResearchArchive, A } from "@/components/ResearchArchive";
+import { ResearchArchive, Struck } from "@/components/ResearchArchive";
+
+const LATER = [
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them.",
+];
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -53,9 +57,9 @@ export default function ProtocolPage() {
               className="text-zinc-600 dark:text-zinc-400 max-w-2xl"
               variants={fadeIn}
             >
-              <del>Advanced mechanics: hierarchical ownership, revenue distribution, staking, and the flywheel model.</del><A n={2} />
+              <Struck n={2}>Advanced mechanics: hierarchical ownership, revenue distribution, staking, and the flywheel model.</Struck>
             </motion.p>
-            <ResearchArchive />
+            <ResearchArchive extra={LATER} />
           </motion.div>
         </div>
       </section>
@@ -73,16 +77,16 @@ export default function ProtocolPage() {
               className="text-[10px] font-bold text-zinc-500 mb-6 uppercase tracking-widest"
               variants={fadeIn}
             >
-              <del>Hierarchical Ownership</del><A n={2} /><A n={3} />
+              <Struck n={[2, 3]}>Hierarchical Ownership</Struck>
             </motion.h2>
-            <motion.p
-              className="text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl line-through opacity-60"
+            <Struck block n={[2, 3]}><motion.p
+              className="text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl"
               variants={fadeIn}
             >
               Child paths give <strong className="text-zinc-900 dark:text-white">50% of tokens to parent</strong>.
               Revenue flows up the tree. Works for both personal and domain tokens.
-            </motion.p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 line-through opacity-60">
+            </motion.p></Struck>
+            <Struck block n={[2, 3]}><div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <motion.div
                 className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-zinc-950"
                 variants={scaleIn}
@@ -105,7 +109,7 @@ export default function ProtocolPage() {
 └── $example.com/$blog   → 50%`}
                 </pre>
               </motion.div>
-            </div>
+            </div></Struck>
           </motion.div>
         </div>
       </section>
@@ -123,9 +127,9 @@ export default function ProtocolPage() {
               className="text-[10px] font-bold text-zinc-500 mb-6 uppercase tracking-widest"
               variants={fadeIn}
             >
-              <del>Revenue Split</del><A n={2} />
+              <Struck n={2}>Revenue Split</Struck>
             </motion.h2>
-            <div className="border border-zinc-200 dark:border-zinc-800 p-8 bg-zinc-50 dark:bg-zinc-950 line-through opacity-60">
+            <Struck block n={2}><div className="border border-zinc-200 dark:border-zinc-800 p-8 bg-zinc-50 dark:bg-zinc-950">
               <p className="text-zinc-400 mb-6">
                 Revenue splits are <strong className="text-zinc-900 dark:text-white">configurable by the creator</strong>. A typical split:
               </p>
@@ -152,7 +156,7 @@ export default function ProtocolPage() {
               <p className="text-zinc-500 text-sm mt-6">
                 Creators set their own revenue split when minting tokens. Stakers earn dividends proportional to their stake.
               </p>
-            </div>
+            </div></Struck>
           </motion.div>
         </div>
       </section>
@@ -168,9 +172,9 @@ export default function ProtocolPage() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-[10px] font-bold text-zinc-500 mb-6 uppercase tracking-widest">
-              <del>The Flywheel</del><A n={2} />
+              <Struck n={2}>The Flywheel</Struck>
             </h2>
-            <div className="border border-zinc-200 dark:border-zinc-800 p-8 bg-zinc-50 dark:bg-zinc-950 line-through opacity-60">
+            <Struck block n={2}><div className="border border-zinc-200 dark:border-zinc-800 p-8 bg-zinc-50 dark:bg-zinc-950">
               <pre className="text-zinc-600 dark:text-zinc-400 font-mono text-sm overflow-x-auto">
 {`Buy Access → Stake Tokens → Run Infrastructure → Earn Revenue → New Buyers Repeat
 
@@ -179,7 +183,7 @@ Every role is the same person at different stages:
 
 No separate classes. The path is open to everyone.`}
               </pre>
-            </div>
+            </div></Struck>
           </motion.div>
         </div>
       </section>
@@ -197,9 +201,9 @@ No separate classes. The path is open to everyone.`}
               className="text-[10px] font-bold text-zinc-500 mb-12 uppercase tracking-widest text-center"
               variants={fadeIn}
             >
-              <del>The Flywheel in Action</del><A n={2} />
+              <Struck n={2}>The Flywheel in Action</Struck>
             </motion.h2>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-6 line-through opacity-60">
+            <Struck block n={2}><div className="grid grid-cols-2 md:grid-cols-5 gap-6">
               {[
                 { num: "1", title: "BUY", desc: "Pay entry fee, receive access tokens" },
                 { num: "2", title: "STAKE", desc: "Lock tokens, become partner" },
@@ -230,7 +234,7 @@ No separate classes. The path is open to everyone.`}
                   <p className="text-xs text-zinc-400 dark:text-zinc-600">{step.desc}</p>
                 </motion.div>
               ))}
-            </div>
+            </div></Struck>
           </motion.div>
         </div>
       </section>
@@ -270,9 +274,9 @@ No separate classes. The path is open to everyone.`}
                   }}
                 >
                   <h3 className="text-sm font-bold text-zinc-900 dark:text-white mb-2 uppercase tracking-wide">
-                    {feature.strike ? <><del>{feature.title}</del><A n={feature.strike} /></> : feature.title}
+                    {feature.strike ? <Struck n={feature.strike}>{feature.title}</Struck> : feature.title}
                   </h3>
-                  <p className="text-zinc-500 text-sm">{feature.strike ? <del>{feature.desc}</del> : feature.desc}</p>
+                  <p className="text-zinc-500 text-sm">{feature.strike ? <Struck n={feature.strike}>{feature.desc}</Struck> : feature.desc}</p>
                 </motion.div>
               ))}
             </div>

@@ -2,7 +2,11 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ResearchArchive, A } from '@/components/ResearchArchive';
+import { ResearchArchive, Struck } from '@/components/ResearchArchive';
+
+const LATER = [
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them.",
+];
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -34,7 +38,7 @@ export default function ExecSummaryPage() {
               </Link>
             </motion.div>
 
-            <ResearchArchive />
+            <ResearchArchive extra={LATER} />
 
             <motion.div
               className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-[10px] uppercase tracking-widest text-zinc-500 mb-8"
@@ -54,14 +58,14 @@ export default function ExecSummaryPage() {
               className="text-xs text-zinc-400 dark:text-zinc-600 uppercase tracking-[0.3em] mb-4"
               variants={fadeIn}
             >
-              <del>The Tokenized Attention Economy</del><A n={3} />
+              <Struck n={3}>The Tokenized Attention Economy</Struck>
             </motion.p>
 
             <motion.p
               className="text-zinc-400 max-w-2xl mb-4 text-lg"
               variants={fadeIn}
             >
-              <del>Where every person mints their own access token on Bitcoin</del><A n={3} />
+              <Struck n={3}>Where every person mints their own access token on Bitcoin</Struck>
             </motion.p>
 
             <motion.div
@@ -102,9 +106,9 @@ export default function ExecSummaryPage() {
             {/* The Opportunity */}
             <motion.div variants={fadeIn}>
               <h2 className="text-2xl font-black uppercase tracking-tight mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-4">
-                <del>The Opportunity</del><A n={2} /><A n={3} />
+                <Struck n={[2, 3]}>The Opportunity</Struck>
               </h2>
-              <div className="line-through opacity-60">
+              <Struck block n={[2, 3]}>
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
                 The attention economy is a <span className="text-zinc-900 dark:text-white font-bold">$1T+ market</span> with no native payment rail.
                 Creators rely on ads. AI agents can&apos;t pay humans. There&apos;s no price discovery for expertise.
@@ -112,15 +116,15 @@ export default function ExecSummaryPage() {
               <p className="text-zinc-900 dark:text-white font-bold text-lg">
                 $402 solves this by making attention tradeable.
               </p>
-              </div>
+              </Struck>
             </motion.div>
 
             {/* How It Works */}
             <motion.div variants={fadeIn}>
               <h2 className="text-2xl font-black uppercase tracking-tight mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-4">
-                <del>How It Works</del><A n={3} />
+                <Struck n={3}>How It Works</Struck>
               </h2>
-              <div className="line-through opacity-60">
+              <Struck block n={3}>
               <div className="space-y-4">
                 <div className="flex gap-4 items-start">
                   <span className="text-zinc-400 font-mono text-sm w-6">01</span>
@@ -151,15 +155,15 @@ export default function ExecSummaryPage() {
                   </div>
                 </div>
               </div>
-              </div>
+              </Struck>
             </motion.div>
 
             {/* Business Model */}
             <motion.div variants={fadeIn}>
               <h2 className="text-2xl font-black uppercase tracking-tight mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-4">
-                <del>Business Model</del><A n={2} />
+                <Struck n={2}>Business Model</Struck>
               </h2>
-              <div className="line-through opacity-60">
+              <Struck block n={2}>
               <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-6">
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between items-center">
@@ -192,7 +196,7 @@ export default function ExecSummaryPage() {
                   Every token sale, every access request — the protocol earns 10%.
                 </p>
               </div>
-              </div>
+              </Struck>
             </motion.div>
 
             {/* Traction */}
@@ -260,9 +264,9 @@ export default function ExecSummaryPage() {
             {/* The Ask */}
             <motion.div variants={fadeIn}>
               <h2 className="text-2xl font-black uppercase tracking-tight mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-4">
-                <del>The Ask</del><A n={2} /><A n={3} />
+                <Struck n={[2, 3]}>The Ask</Struck>
               </h2>
-              <div className="line-through opacity-60">
+              <Struck block n={[2, 3]}>
               <p className="text-zinc-600 dark:text-zinc-400 mb-6">
                 Seeking partners to:
               </p>
@@ -280,7 +284,7 @@ export default function ExecSummaryPage() {
                   <span className="opacity-70"> — into existing platforms</span>
                 </div>
               </div>
-              </div>
+              </Struck>
             </motion.div>
 
             {/* Contact */}
@@ -303,7 +307,7 @@ export default function ExecSummaryPage() {
                   </a>
                 </div>
                 <p className="text-zinc-400 italic text-lg">
-                  <del>$402 — The price of attention, discovered.</del><A n={3} />
+                  <Struck n={3}>$402 — The price of attention, discovered.</Struck>
                 </p>
               </div>
             </motion.div>

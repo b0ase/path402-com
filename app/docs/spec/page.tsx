@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ResearchArchive, A } from "@/components/ResearchArchive";
+import { ResearchArchive, Struck } from "@/components/ResearchArchive";
+
+const LATER = [
+  "Some lines on this page were struck through on 8 December 2026. They're now also marked so that screen readers and text searches can tell. Please don't rely on them. The lines about indexers earning a fee have been struck through with this amendment.",
+];
 
 const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -44,9 +48,9 @@ export default function ProtocolSpecPage() {
                     </motion.h1>
                     <motion.div variants={fadeIn} className="flex gap-4 text-sm text-zinc-500 font-mono">
                         <span>Version: 3.0.0</span>
-                        <span>Status: <del>Living Document</del><A n={1} /> Research archive</span>
+                        <span>Status: <Struck n={1}>Living Document</Struck> Research archive</span>
                     </motion.div>
-                    <ResearchArchive />
+                    <ResearchArchive extra={LATER} />
                 </motion.div>
 
                 {/* Overview */}
@@ -241,8 +245,8 @@ Multicast: Same rate, split`}
                                 <ul className="list-disc list-inside text-sm text-zinc-600 dark:text-zinc-400 space-y-1">
                                     <li>Token genesis (1bn supply)</li>
                                     <li>Large transfers</li>
-                                    <li><del>Staking/unstaking</del><A n={2} /></li>
-                                    <li><del>Dividend distributions</del><A n={2} /></li>
+                                    <li><Struck n={2}>Staking/unstaking</Struck></li>
+                                    <li><Struck n={2}>Dividend distributions</Struck></li>
                                     <li>KYC attestations</li>
                                 </ul>
                             </div>
@@ -299,9 +303,9 @@ Multicast: Same rate, split`}
                         </div>
                         <div className="bg-zinc-50 dark:bg-zinc-900 p-6 border border-zinc-200 dark:border-zinc-800">
                             <h3 className="text-xs font-bold uppercase tracking-widest mb-4 text-zinc-500">The Solution</h3>
-                            <div className="text-2xl font-bold mb-2">95/5 Split</div>
+                            <div className="text-2xl font-bold mb-2"><Struck n={5}>95/5 Split</Struck></div>
                             <p className="text-sm text-zinc-500">
-                                Creators keep 95%. Indexers earn 5% fee for every stamp (validation). Market forces prioritize viral content naturally. No bootstrap token required.
+                                <Struck n={5}>Creators keep 95%. Indexers earn 5% fee for every stamp (validation). Market forces prioritize viral content naturally. No bootstrap token required.</Struck>
                             </p>
                         </div>
                     </div>
@@ -347,9 +351,9 @@ function Section({ title, children, strike }: { title: string, children: React.R
             className="mb-20"
         >
             <h2 className="text-2xl font-bold mb-8 pb-4 border-b border-zinc-100 dark:border-zinc-900 text-zinc-900 dark:text-white">
-                {strike ? <><del>{title}</del>{strike.map((n) => <A key={n} n={n} />)}</> : title}
+                {strike ? <><Struck n={strike}>{title}</Struck></> : title}
             </h2>
-            {strike ? <div className="line-through opacity-60">{children}</div> : children}
+            {strike ? <Struck block n={strike}>{children}</Struck> : children}
         </motion.section>
     );
 }
